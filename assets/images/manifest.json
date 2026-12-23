@@ -1,0 +1,20 @@
+{
+  "franka.png": {
+    "repository": "robotics-simulators",
+    "path": "assets/readme/genesis-provided-franka-1000.png",
+    "sha256": "757c364f98ecb2f29003122b8f2feb0ae5e09ee82f17826c70a6e3a43dc67830",
+    "caption": "Supplied Genesis Franka GPU replay at step 1000; capture excluded from throughput timing."
+  },
+  "vista.png": {
+    "repository": "robotics-worldmodels",
+    "path": "assets/screenshots/vista-frame-12.png",
+    "sha256": "220d442b3552832e76a6e6876946bcf73c4b7dc58f950dbe3168f1632134dc42",
+    "caption": "Actual frame 12 from the accepted Vista first-frame-conditioned smoke, separate from timing runs."
+  },
+  "libero.png": {
+    "repository": "robotics-evaluation",
+    "path": "assets/openvla-libero-end.png",
+    "sha256": "e5af6fe373bd670909b72d725be3d0b551af0439d450102dafc2688806bf61d4",
+    "caption": "Actual LIBERO observation after three OpenVLA decisions; policy on GPU, physics and rendering on CPU."
+  }
+}
