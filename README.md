@@ -37,3 +37,10 @@ root on `main`; `.nojekyll` keeps the plain static layout intact.
 Preserve numerical values, source pins and capture provenance during prose edits.
 Keep credentials, deployment settings and raw runs outside the published tree.
 See [licenses and image credits](LICENSES.md).
+
+## Catalog classification
+
+The unified catalog reads `configs/project-tags.json` from each component.
+Classification is separate from execution evidence: adding a tag does not mark
+a project as tested. `catalog-filters.js` applies the same facet logic to all
+project types. World-model previews are displayed inline.

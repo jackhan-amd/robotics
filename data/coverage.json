@@ -21,13 +21,8 @@
       "domain": "robotics",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2 execution / 6.2 fine-tuning",
-      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openvla/README.md",
-      "image": {
-        "url": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/assets/openvla-libero-end.png",
-        "kind": "Feedback image"
-      }
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openvla/README.md"
     },
     {
       "id": "pi0",
@@ -35,7 +30,6 @@
       "domain": "robotics",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openpi/README.md"
     },
@@ -45,13 +39,8 @@
       "domain": "robotics",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
-      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openpi/README.md",
-      "image": {
-        "url": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/assets/pi05-libero-end.png",
-        "kind": "Feedback image"
-      }
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openpi/README.md"
     },
     {
       "id": "smolvla",
@@ -59,7 +48,6 @@
       "domain": "robotics",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/smolvla/README.md"
     },
@@ -69,7 +57,6 @@
       "domain": "robotics",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/groot/README.md"
     },
@@ -79,7 +66,6 @@
       "domain": "robotics",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "6.3.4",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/octo/README.md"
     },
@@ -89,7 +75,6 @@
       "domain": "robotics",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/faster-action-models/README.md"
     },
@@ -99,7 +84,6 @@
       "domain": "robotics",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/faster-action-models/README.md"
     },
@@ -109,13 +93,8 @@
       "domain": "driving",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
-      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-edge/README.md",
-      "image": {
-        "url": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-edge/evidence/recorded-input.png",
-        "kind": "Recorded input"
-      }
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-edge/README.md"
     },
     {
       "id": "alpamayo-1.5",
@@ -123,13 +102,8 @@
       "domain": "driving",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
-      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-1.5/README.md",
-      "image": {
-        "url": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-1.5/evidence/recorded-input.png",
-        "kind": "Recorded input"
-      }
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-1.5/README.md"
     },
     {
       "id": "alpamayo-2-super",
@@ -137,13 +111,8 @@
       "domain": "driving",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
-      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-super/README.md",
-      "image": {
-        "url": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-super/evidence/recorded-input.png",
-        "kind": "Recorded input"
-      }
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-super/README.md"
     },
     {
       "id": "autovla",
@@ -151,7 +120,6 @@
       "domain": "driving",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/autovla/README.md"
     },
@@ -161,7 +129,6 @@
       "domain": "driving",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "6.2",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/unidrivevla/README.md"
     },
@@ -171,7 +138,6 @@
       "domain": "driving",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "6.2.4",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/opendrivevla/README.md"
     },
@@ -181,7 +147,6 @@
       "domain": "driving",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "6.2.4",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/simlingo/README.md"
     },
@@ -191,7 +156,6 @@
       "domain": "driving",
       "execution": true,
       "finetuning": true,
-      "target_gpu": "MI300X (gfx942)",
       "rocm": "7.2",
       "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/diffusiondrive/README.md"
     }
@@ -293,6 +257,976 @@
       "execution": true,
       "category": "action_simulator",
       "recipe": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/recipes/robotics/pi05-libero/README.md"
+    }
+  },
+  "projects": [
+    {
+      "id": "simulator:mujoco",
+      "name": "MuJoCo",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/mujoco/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See engine recipe",
+      "description": "Humanoid Humanoid",
+      "workflows": [
+        "execution"
+      ],
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "robotics",
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "rigid_body"
+      ],
+      "preview": {
+        "src": "assets/images/humanoid.png",
+        "alt": "Humanoid, MJWarp replay",
+        "caption": "Humanoid, MJWarp replay",
+        "width": 960,
+        "height": 640
+      },
+      "role_label": "Physics simulator",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "MuJoCo Physics simulator Humanoid Humanoid Robotics General physics Rigid body"
+    },
+    {
+      "id": "simulator:genesis",
+      "name": "Genesis World",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/genesis/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See engine recipe",
+      "description": "Franka SPH liquid / rigid coupling",
+      "workflows": [
+        "execution"
+      ],
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "robotics",
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "rigid_body",
+        "fluid",
+        "particles",
+        "sph",
+        "mpm"
+      ],
+      "preview": {
+        "src": "assets/images/franka.png",
+        "alt": "Franka GPU replay",
+        "caption": "Franka GPU replay",
+        "width": 1280,
+        "height": 960
+      },
+      "role_label": "Physics simulator",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Genesis World Physics simulator Franka SPH liquid / rigid coupling Robotics General physics Rigid body Fluid Particles SPH MPM"
+    },
+    {
+      "id": "simulator:chrono",
+      "name": "Project Chrono",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/chrono/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See engine recipe",
+      "description": "FSI-SPH DamBreak DEM repose",
+      "workflows": [
+        "execution"
+      ],
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "fluid",
+        "particles",
+        "granular",
+        "sph",
+        "dem"
+      ],
+      "role_label": "Physics simulator",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Project Chrono Physics simulator FSI-SPH DamBreak DEM repose General physics Fluid Particles Granular SPH DEM"
+    },
+    {
+      "id": "simulator:incflo",
+      "name": "AMReX incflo",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/incflo/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See engine recipe",
+      "description": "2D lid-driven cavity",
+      "workflows": [
+        "execution"
+      ],
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "fluid",
+        "cfd"
+      ],
+      "preview": {
+        "src": "assets/images/incflo-field.png",
+        "alt": "Recorded CFD field",
+        "caption": "Recorded CFD field",
+        "width": 1600,
+        "height": 640
+      },
+      "role_label": "Physics simulator",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "AMReX incflo Physics simulator 2D lid-driven cavity General physics Fluid CFD"
+    },
+    {
+      "id": "simulator:nekrs",
+      "name": "nekRS",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/nekrs/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See engine recipe",
+      "description": "Taylor\u2013Green vortex, Re=1600",
+      "workflows": [
+        "execution"
+      ],
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "fluid",
+        "cfd"
+      ],
+      "role_label": "Physics simulator",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "nekRS Physics simulator Taylor\u2013Green vortex, Re=1600 General physics Fluid CFD"
+    },
+    {
+      "id": "simulator:fluidlab",
+      "name": "FluidLab",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/fluidlab/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See engine recipe",
+      "description": "MixingEnv, forward only",
+      "workflows": [
+        "execution"
+      ],
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "fluid",
+        "particles",
+        "mpm"
+      ],
+      "preview": {
+        "src": "assets/images/fluidlab-particles.png",
+        "alt": "Recorded particle state",
+        "caption": "Recorded particle state",
+        "width": 1120,
+        "height": 880
+      },
+      "role_label": "Physics simulator",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "FluidLab Physics simulator MixingEnv, forward only General physics Fluid Particles MPM"
+    },
+    {
+      "id": "simulator:instinct",
+      "name": "Instinct Sim",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/instinct/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See engine recipe",
+      "description": "LIBERO spatial task 0",
+      "workflows": [
+        "execution"
+      ],
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "robotics"
+      ],
+      "families": [],
+      "physics": [
+        "rigid_body"
+      ],
+      "preview": {
+        "src": "assets/images/instinct-libero.png",
+        "alt": "Native LIBERO camera",
+        "caption": "Native LIBERO camera",
+        "width": 128,
+        "height": 128
+      },
+      "role_label": "Physics simulator",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Instinct Sim Physics simulator LIBERO spatial task 0 Robotics Rigid body"
+    },
+    {
+      "id": "simulator:taichi",
+      "name": "Taichi Lang",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/taichi/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See engine recipe",
+      "description": "MPM88 liquid",
+      "workflows": [
+        "execution"
+      ],
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "fluid",
+        "particles",
+        "mpm"
+      ],
+      "role_label": "Physics simulator",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Taichi Lang Physics simulator MPM88 liquid General physics Fluid Particles MPM"
+    },
+    {
+      "id": "simulator:gsplat",
+      "name": "GSplat",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/gsplat/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See engine recipe",
+      "description": "Garden fixture, forward rasterization",
+      "workflows": [
+        "execution"
+      ],
+      "kind": "rendering",
+      "role": "renderer",
+      "domains": [
+        "rendering"
+      ],
+      "families": [],
+      "physics": [
+        "gaussian_rasterization"
+      ],
+      "preview": {
+        "src": "assets/images/gsplat-garden.png",
+        "alt": "Garden rasterization",
+        "caption": "Garden rasterization",
+        "width": 648,
+        "height": 420
+      },
+      "role_label": "Rendering library",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "GSplat Rendering library Garden fixture, forward rasterization Scene rendering Gaussian rendering"
+    },
+    {
+      "id": "world-model:vista",
+      "name": "Vista",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-worldmodels/blob/main/recipes/driving/vista/README.md",
+      "execution": true,
+      "finetuning": false,
+      "rocm": "7.2",
+      "description": "Generated driving frame",
+      "workflows": [
+        "execution"
+      ],
+      "preview": {
+        "src": "assets/images/vista.png",
+        "alt": "Generated driving frame",
+        "caption": "Generated driving frame",
+        "width": 1024,
+        "height": 576
+      },
+      "kind": "model",
+      "role": "world_model",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "world_model",
+        "video_world_model"
+      ],
+      "physics": [],
+      "role_label": "World model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Vista World model Generated driving frame Driving World model Video world model"
+    },
+    {
+      "id": "world-model:mile",
+      "name": "MILE",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-worldmodels/blob/main/recipes/driving/mile/README.md",
+      "execution": true,
+      "finetuning": false,
+      "rocm": "7.2",
+      "description": "Decoded BEV prediction",
+      "workflows": [
+        "execution"
+      ],
+      "preview": {
+        "src": "assets/images/mile-bev-00.png",
+        "alt": "Decoded BEV prediction",
+        "caption": "Decoded BEV prediction",
+        "width": 192,
+        "height": 192
+      },
+      "kind": "model",
+      "role": "world_model",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "world_model",
+        "latent_world_model"
+      ],
+      "physics": [],
+      "role_label": "World model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "MILE World model Decoded BEV prediction Driving World model Latent world model"
+    },
+    {
+      "id": "world-model:cosmos",
+      "name": "Cosmos Predict2.5 Auto Multiview",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-worldmodels/blob/main/recipes/driving/cosmos/README.md",
+      "execution": true,
+      "finetuning": false,
+      "rocm": "7.2",
+      "description": "One-step multiview smoke output",
+      "workflows": [
+        "execution"
+      ],
+      "preview": {
+        "src": "assets/images/cosmos-frame-12.png",
+        "alt": "One-step multiview smoke output",
+        "caption": "One-step multiview smoke output",
+        "width": 1280,
+        "height": 720
+      },
+      "kind": "model",
+      "role": "world_model",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "world_model",
+        "video_world_model"
+      ],
+      "physics": [],
+      "role_label": "World model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Cosmos Predict2.5 Auto Multiview World model One-step multiview smoke output Driving World model Video world model"
+    },
+    {
+      "id": "policy:openvla",
+      "name": "OpenVLA",
+      "domain": "robotics",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2 execution / 6.2 fine-tuning",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openvla/README.md",
+      "description": "OpenVLA",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": [],
+      "preview": {
+        "src": "assets/images/openvla-feedback.png",
+        "alt": "Connected LIBERO feedback example",
+        "caption": "Connected LIBERO feedback example",
+        "width": 224,
+        "height": 224
+      },
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "OpenVLA Policy model OpenVLA Robotics VLA"
+    },
+    {
+      "id": "policy:pi0",
+      "name": "pi0",
+      "domain": "robotics",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openpi/README.md",
+      "description": "pi0",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla",
+        "flow_matching_policy"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "pi0 Policy model pi0 Robotics VLA Flow matching"
+    },
+    {
+      "id": "policy:pi05",
+      "name": "pi0.5",
+      "domain": "robotics",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openpi/README.md",
+      "description": "pi0.5",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla",
+        "flow_matching_policy"
+      ],
+      "physics": [],
+      "preview": {
+        "src": "assets/images/pi05-feedback.png",
+        "alt": "Connected LIBERO feedback example",
+        "caption": "Connected LIBERO feedback example",
+        "width": 224,
+        "height": 224
+      },
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "pi0.5 Policy model pi0.5 Robotics VLA Flow matching"
+    },
+    {
+      "id": "policy:smolvla",
+      "name": "SmolVLA",
+      "domain": "robotics",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/smolvla/README.md",
+      "description": "SmolVLA",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "SmolVLA Policy model SmolVLA Robotics VLA"
+    },
+    {
+      "id": "policy:groot-n1.7",
+      "name": "Isaac GR00T N1.7",
+      "domain": "robotics",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/groot/README.md",
+      "description": "Isaac GR00T N1.7",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Isaac GR00T N1.7 Policy model Isaac GR00T N1.7 Robotics VLA"
+    },
+    {
+      "id": "policy:octo",
+      "name": "Octo",
+      "domain": "robotics",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "6.3.4",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/octo/README.md",
+      "description": "Octo",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "generalist_policy"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Octo Policy model Octo Robotics Generalist policy"
+    },
+    {
+      "id": "policy:fastwam",
+      "name": "FastWAM baseline",
+      "domain": "robotics",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/faster-action-models/README.md",
+      "description": "FastWAM baseline",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "world_action_model"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "FastWAM baseline Policy model FastWAM baseline Robotics World action model"
+    },
+    {
+      "id": "policy:dit4dit",
+      "name": "DiT4DiT baseline",
+      "domain": "robotics",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/faster-action-models/README.md",
+      "description": "DiT4DiT baseline",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "world_action_model"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "DiT4DiT baseline Policy model DiT4DiT baseline Robotics World action model"
+    },
+    {
+      "id": "policy:alpamayo-2-edge",
+      "name": "Alpamayo 2 Edge",
+      "domain": "driving",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-edge/README.md",
+      "description": "Alpamayo 2 Edge",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla",
+        "reasoning_vla"
+      ],
+      "physics": [],
+      "preview": {
+        "src": "assets/images/alpamayo-2-edge-input.png",
+        "alt": "Recorded native camera input",
+        "caption": "Recorded native camera input",
+        "width": 1920,
+        "height": 1080
+      },
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Alpamayo 2 Edge Policy model Alpamayo 2 Edge Driving VLA Reasoning VLA"
+    },
+    {
+      "id": "policy:alpamayo-1.5",
+      "name": "Alpamayo 1.5",
+      "domain": "driving",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-1.5/README.md",
+      "description": "Alpamayo 1.5",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla",
+        "reasoning_vla"
+      ],
+      "physics": [],
+      "preview": {
+        "src": "assets/images/alpamayo-1.5-input.png",
+        "alt": "Recorded native camera input",
+        "caption": "Recorded native camera input",
+        "width": 1920,
+        "height": 1080
+      },
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Alpamayo 1.5 Policy model Alpamayo 1.5 Driving VLA Reasoning VLA"
+    },
+    {
+      "id": "policy:alpamayo-2-super",
+      "name": "Alpamayo 2 Super",
+      "domain": "driving",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-super/README.md",
+      "description": "Alpamayo 2 Super",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla",
+        "reasoning_vla"
+      ],
+      "physics": [],
+      "preview": {
+        "src": "assets/images/alpamayo-2-super-input.png",
+        "alt": "Recorded native camera input",
+        "caption": "Recorded native camera input",
+        "width": 1920,
+        "height": 1080
+      },
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "Alpamayo 2 Super Policy model Alpamayo 2 Super Driving VLA Reasoning VLA"
+    },
+    {
+      "id": "policy:autovla",
+      "name": "AutoVLA",
+      "domain": "driving",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/autovla/README.md",
+      "description": "AutoVLA",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla",
+        "reasoning_vla"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "AutoVLA Policy model AutoVLA Driving VLA Reasoning VLA"
+    },
+    {
+      "id": "policy:unidrivevla",
+      "name": "UniDriveVLA Base",
+      "domain": "driving",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "6.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/unidrivevla/README.md",
+      "description": "UniDriveVLA Base",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "UniDriveVLA Base Policy model UniDriveVLA Base Driving VLA"
+    },
+    {
+      "id": "policy:opendrivevla",
+      "name": "OpenDriveVLA",
+      "domain": "driving",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "6.2.4",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/opendrivevla/README.md",
+      "description": "OpenDriveVLA",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "OpenDriveVLA Policy model OpenDriveVLA Driving VLA"
+    },
+    {
+      "id": "policy:simlingo",
+      "name": "SimLingo",
+      "domain": "driving",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "6.2.4",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/simlingo/README.md",
+      "description": "SimLingo",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "SimLingo Policy model SimLingo Driving VLA"
+    },
+    {
+      "id": "policy:diffusiondrive",
+      "name": "DiffusionDrive",
+      "domain": "driving",
+      "execution": true,
+      "finetuning": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/diffusiondrive/README.md",
+      "description": "DiffusionDrive",
+      "workflows": [
+        "execution",
+        "fine_tuning"
+      ],
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "diffusion_planner"
+      ],
+      "physics": [],
+      "role_label": "Policy model",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "DiffusionDrive Policy model DiffusionDrive Driving Diffusion planner"
+    },
+    {
+      "id": "feedback:mile-rssm",
+      "name": "MILE actor + RSSM",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/recipes/driving/mile-rssm/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See integration recipe",
+      "description": "Native learned-state feedback",
+      "workflows": [
+        "execution",
+        "feedback"
+      ],
+      "preview": {
+        "src": "assets/images/feedback-mile-rssm.png",
+        "alt": "Native learned-state feedback",
+        "caption": "Native learned-state feedback",
+        "width": 192,
+        "height": 192
+      },
+      "kind": "integration",
+      "role": "feedback_example",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "world_model",
+        "latent_world_model"
+      ],
+      "physics": [],
+      "feedback": true,
+      "role_label": "Feedback example",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "MILE actor + RSSM Feedback example Native learned-state feedback Driving World model Latent world model"
+    },
+    {
+      "id": "feedback:openvla-libero",
+      "name": "OpenVLA + LIBERO",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/recipes/robotics/openvla-libero/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See integration recipe",
+      "description": "GPU policy; CPU physics and rendering",
+      "workflows": [
+        "execution",
+        "feedback"
+      ],
+      "preview": {
+        "src": "assets/images/feedback-openvla-libero.png",
+        "alt": "GPU policy; CPU physics and rendering",
+        "caption": "GPU policy; CPU physics and rendering",
+        "width": 224,
+        "height": 224
+      },
+      "kind": "integration",
+      "role": "feedback_example",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": [],
+      "feedback": true,
+      "role_label": "Feedback example",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "OpenVLA + LIBERO Feedback example GPU policy; CPU physics and rendering Robotics VLA"
+    },
+    {
+      "id": "feedback:pi05-libero",
+      "name": "pi0.5 + LIBERO",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/recipes/robotics/pi05-libero/README.md",
+      "execution": true,
+      "finetuning": null,
+      "rocm": "See integration recipe",
+      "description": "GPU policy; CPU physics and rendering",
+      "workflows": [
+        "execution",
+        "feedback"
+      ],
+      "preview": {
+        "src": "assets/images/feedback-pi05-libero.png",
+        "alt": "GPU policy; CPU physics and rendering",
+        "caption": "GPU policy; CPU physics and rendering",
+        "width": 224,
+        "height": 224
+      },
+      "kind": "integration",
+      "role": "feedback_example",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla",
+        "flow_matching_policy"
+      ],
+      "physics": [],
+      "feedback": true,
+      "role_label": "Feedback example",
+      "target_gpu": "MI300X (gfx942)",
+      "search": "pi0.5 + LIBERO Feedback example GPU policy; CPU physics and rendering Robotics VLA Flow matching"
+    }
+  ],
+  "taxonomy": {
+    "kind": {
+      "model": "Models",
+      "simulator": "Simulators",
+      "rendering": "Rendering",
+      "integration": "Feedback examples"
+    },
+    "domain": {
+      "robotics": "Robotics",
+      "driving": "Driving",
+      "physics": "General physics",
+      "rendering": "Scene rendering"
+    },
+    "family": {
+      "vla": "VLA",
+      "reasoning_vla": "Reasoning VLA",
+      "flow_matching_policy": "Flow matching",
+      "generalist_policy": "Generalist policy",
+      "world_action_model": "World action model",
+      "diffusion_planner": "Diffusion planner",
+      "world_model": "World model",
+      "video_world_model": "Video world model",
+      "latent_world_model": "Latent world model"
+    },
+    "physics": {
+      "rigid_body": "Rigid body",
+      "fluid": "Fluid",
+      "particles": "Particles",
+      "granular": "Granular",
+      "sph": "SPH",
+      "mpm": "MPM",
+      "dem": "DEM",
+      "cfd": "CFD",
+      "gaussian_rasterization": "Gaussian rendering"
+    },
+    "workflow": {
+      "fine_tuning": "Fine-tuning",
+      "feedback": "Feedback"
     }
   }
 }

@@ -6,8 +6,8 @@ warm gray for comparison tables. IBM Plex Sans is self-hosted. Real captures
 carry source credits and keep their original pixels.
 
 Use a running navigation column on wide screens and compact top navigation on
-phones. Open with the engineering question and a visible four-stage workflow.
-A selected workflow stage exposes its scope, accepted result and repository.
+phones. Open with the engineering question and four selectable project building blocks.
+A selected project building block exposes its scope, accepted result and repository.
 Tables show model names and evidence links. Keep annotations close to metrics;
 never combine different workload units into a ranking.
 
@@ -18,3 +18,13 @@ buttons, disclosure elements, visible keyboard focus and reduced-motion support.
 Application entries place the explanation before the figure: left to right on
 wide screens, top to bottom on phones. Figure letterboxing is transparent so
 original screenshots sit directly on the dark section without pale side bars.
+
+Project choices put simulation and world prediction before policy execution
+and connected evaluation. The selector has no step numbers: these are project
+choices, not a mandatory sequence. World-model output previews are visible
+inline without requiring an extra click.
+
+The validated catalog combines models, simulators, rendering and feedback
+examples. Filters combine project kind with domain, model family, physics or
+method, and workflow. Row tags select the matching facet. Actual image previews
+stay inline; entries without a saved image do not use a substitute.

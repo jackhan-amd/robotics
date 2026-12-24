@@ -19,3 +19,7 @@ this independently maintained project is not a blanket vendor support statement.
 project. `driving-input.png` is an unchanged frame from the prepared Alpamayo 2
 Edge input. Its input hash matches the recorded preparation artifact; source
 and dataset terms are retained in the policy project recipe.
+
+The inline Cosmos and MILE previews are unedited copies of saved native outputs
+from the world-model project. Their [model and example terms](https://github.com/jackhan-amd/physical-ai-worldmodels/blob/main/LICENSES.md)
+remain applicable. The image manifest retains their source paths and hashes.

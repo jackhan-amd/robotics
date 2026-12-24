@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote,urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
- def __init__(self):super().__init__();self.ids=[];self.links=[];self.images=[];self.domains=[];self.stages=[]
+ def __init__(self):super().__init__();self.ids=[];self.links=[];self.images=[];self.domains=[];self.stages=[];self.projects=[]
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if 'id' in a:self.ids.append(a['id'])
@@ -14,6 +14,7 @@ class Page(HTMLParser):
    if value:self.links.append(value)
   if tag=='img':self.images.append(a)
   if tag=='tr' and 'data-domain' in a:self.domains.append(a['data-domain'])
+  if tag=='tr' and 'data-project-id' in a:self.projects.append(a['data-project-id'])
   if tag=='button' and 'data-stage' in a:self.stages.append(a['data-stage'])
 def main():
  errors=[];page=Page();page.feed((ROOT/'index.html').read_text(encoding='utf-8-sig'))
@@ -23,13 +24,16 @@ def main():
   if u.scheme or u.netloc:continue
   if u.path and not (ROOT/unquote(u.path)).is_file():errors.append('Missing local target: '+u.path)
   if not u.path and u.fragment and u.fragment not in page.ids:errors.append('Missing anchor: '+u.fragment)
- if len(page.domains)!=16 or page.domains.count('robotics')!=8 or page.domains.count('driving')!=8:errors.append('Policy coverage differs from reviewed inventory')
+
  if len(page.stages)!=4:errors.append('Missing workflow stage')
  for img in page.images:
   if not img.get('alt') or not img.get('width') or not img.get('height'):errors.append('Missing image accessibility/size attributes')
  for name,record in json.loads((ROOT/'assets/images/manifest.json').read_text()).items():
   if hashlib.sha256((ROOT/'assets/images'/name).read_bytes()).hexdigest()!=record['sha256']:errors.append('Changed capture: '+name)
  coverage=json.loads((ROOT/'data/coverage.json').read_text())
+ expected={p['id'] for p in coverage['projects']}
+ if len(page.projects)!=len(expected) or set(page.projects)!=expected:errors.append('Unified catalog differs from source inventory')
+ if len(expected)!=len(coverage['policies'])+len(coverage['world_models'])+len(coverage['feedback'])+9:errors.append('Missing source catalog entries')
  assert len(coverage['repositories'])==4 and len(coverage['simulator_paths'])==12 and len(coverage['world_models'])==3 and len(coverage['feedback'])==3
 
  for path in ROOT.rglob('*'):
@@ -46,5 +50,5 @@ def main():
  for metric in ['throughput','latency','requests_per_s','mean_latency_s']:
   if metric in serialized:errors.append('Performance field in public catalog: '+metric)
  if errors:raise SystemExit('\n'.join(errors))
- print('CHECK_PASS: page targets, 16 policy rows, 4 stages, reviewed coverage, capture hashes, syntax and publication privacy. No GPU execution.')
+ print('CHECK_PASS: page targets, unified project inventory, 4 building blocks, reviewed coverage, capture hashes, syntax and publication privacy. No GPU execution.')
 if __name__=='__main__':main()

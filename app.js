@@ -27,18 +27,60 @@ stageButtons.forEach((button, index) => {
     stageButtons[next].focus(); selectStage(stageButtons[next]);
   });
 });
-const filters = document.querySelector('.filters');
-const filterButtons = [...filters.querySelectorAll('button')];
-const rows = [...document.querySelectorAll('.policy-table tbody tr')];
-const count = document.querySelector('.filter-count');
-filters.hidden = false; count.hidden = false;
-function filterModels(button) {
-  rows.forEach(row => {row.hidden = button.dataset.domain !== 'all' && row.dataset.domain !== button.dataset.domain;});
-  filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  count.textContent = rows.filter(row => !row.hidden).length + ' models shown';
+const projectData = document.getElementById('project-data');
+if (projectData && globalThis.PhysicalAICatalog) {
+  const projects = JSON.parse(projectData.textContent);
+  const api = globalThis.PhysicalAICatalog;
+  const controls = document.querySelector('.catalog-controls');
+  const buttons = [...document.querySelectorAll('[data-catalog-kind]')];
+  const rows = [...document.querySelectorAll('[data-project-id]')];
+  const selects = Object.fromEntries(['domain','family','physics','workflow'].map(key => [key, document.getElementById('catalog-' + key)]));
+  const query = document.getElementById('catalog-query');
+  const count = document.querySelector('.catalog-count');
+  const reset = document.querySelector('.catalog-reset');
+  const empty = document.querySelector('.catalog-empty');
+  let kind = 'all';
+  function readFilter() {return {kind, query:query.value, ...Object.fromEntries(Object.entries(selects).map(([key,input]) => [key,input.value]))};}
+  function updateCatalog() {
+    const filter = readFilter();
+    const selected = api.selectProjects(projects, filter);
+    const ids = new Set(selected.map(project => project.id));
+    rows.forEach(row => {row.hidden = !ids.has(row.dataset.projectId);});
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.catalogKind === kind)));
+    document.querySelectorAll('.project-tag').forEach(button => button.setAttribute('aria-pressed', String(filter[button.dataset.facet] === button.dataset.value)));
+    const all = Object.entries(filter).every(([key,value]) => key === 'query' ? !value.trim() : value === 'all');
+    if (all) {
+      const totals = Object.fromEntries(['model','simulator','rendering','integration'].map(key => [key,projects.filter(project => project.kind === key).length]));
+      count.textContent = projects.length + ' entries: ' + totals.model + ' models, ' + totals.simulator + ' simulators, ' + totals.rendering + ' renderer, ' + totals.integration + ' feedback examples';
+    } else count.textContent = selected.length + ' of ' + projects.length + ' entries';
+    empty.hidden = selected.length !== 0;
+    reset.disabled = all;
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    kind = button.dataset.catalogKind;
+    const isModel = kind === 'model';
+    const isEngine = kind === 'simulator' || kind === 'rendering';
+    selects.family.disabled = isEngine || kind === 'integration';
+    selects.physics.disabled = isModel || kind === 'integration';
+    if (selects.family.disabled) selects.family.value = 'all';
+    if (selects.physics.disabled) selects.physics.value = 'all';
+    if (isEngine && selects.workflow.value !== 'all') selects.workflow.value = 'all';
+    if (isModel && selects.workflow.value === 'feedback') selects.workflow.value = 'all';
+    if (kind === 'integration' && selects.workflow.value === 'fine_tuning') selects.workflow.value = 'all';
+    updateCatalog();
+  }));
+  Object.values(selects).forEach(input => input.addEventListener('change',updateCatalog));
+  query.addEventListener('input',updateCatalog);
+  document.querySelectorAll('.project-tag').forEach(button => button.addEventListener('click', () => {
+    selects[button.dataset.facet].value = button.dataset.value; updateCatalog();
+  }));
+  reset.addEventListener('click', () => {
+    kind = 'all'; query.value = '';
+    Object.values(selects).forEach(input => {input.value = 'all'; input.disabled = false;});
+    updateCatalog();
+  });
+  controls.hidden = false; updateCatalog();
 }
-filterButtons.forEach(button => button.addEventListener('click', () => filterModels(button)));
-filterModels(filterButtons[0]);
 if ('IntersectionObserver' in window) {
   const links = [...document.querySelectorAll('.contents a')];
   const observer = new IntersectionObserver(entries => {

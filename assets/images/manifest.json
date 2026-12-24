@@ -3,13 +3,13 @@
     "repository": "physical-ai-simulators",
     "path": "assets/readme/genesis-provided-franka-1000.png",
     "sha256": "757c364f98ecb2f29003122b8f2feb0ae5e09ee82f17826c70a6e3a43dc67830",
-    "caption": "Supplied Genesis Franka GPU replay at step 1000; capture excluded from throughput timing."
+    "caption": "Franka GPU replay"
   },
   "vista.png": {
     "repository": "physical-ai-worldmodels",
     "path": "assets/screenshots/vista-frame-12.png",
     "sha256": "220d442b3552832e76a6e6876946bcf73c4b7dc58f950dbe3168f1632134dc42",
-    "caption": "Actual frame 12 from the accepted Vista first-frame-conditioned smoke, separate from timing runs."
+    "caption": "Generated driving frame"
   },
   "libero.png": {
     "repository": "physical-ai-evaluation",
@@ -21,12 +21,96 @@
     "repository": "physical-ai-simulators",
     "path": "assets/readme/mujoco-actual-humanoid-0100.png",
     "sha256": "e5d02fa1f8bebd923ce75a5693bcba9df02280445569c20081faf4ca82f085b0",
-    "caption": "Actual recorded Humanoid MJWarp GPU replay, offscreen rendered."
+    "caption": "Humanoid, MJWarp replay"
   },
   "driving-input.png": {
     "repository": "physical-ai-policies",
     "path": "recipes/driving/alpamayo-2-edge/evidence/recorded-input.png",
     "sha256": "c833e8601875aeb368d695c6af5e00e490447716ae4d99fe155d885ce7f3a67b",
     "caption": "Recorded camera frame from the exact prepared Alpamayo 2 Edge inference input; not a prediction."
+  },
+  "cosmos-frame-12.png": {
+    "repository": "physical-ai-worldmodels",
+    "path": "assets/screenshots/cosmos-frame-12.png",
+    "sha256": "a3f5344d8130dc0ca97de9a421eb59b1890ebf517e7c614f36f4df7b4cf39052",
+    "caption": "One-step multiview smoke output"
+  },
+  "mile-bev-00.png": {
+    "repository": "physical-ai-worldmodels",
+    "path": "assets/screenshots/mile-bev-00.png",
+    "sha256": "ba47b2168680b8eb53a129d97414d9c823d0854167b7d872c9513c3f25aa6e8c",
+    "caption": "Decoded BEV prediction"
+  },
+  "incflo-field.png": {
+    "repository": "physical-ai-simulators",
+    "path": "assets/readme/incflo-provided-actual-field.png",
+    "sha256": "5776456e43aa81874bf4584c4274b6a55659b76517e4384cfcca24487c3bb541",
+    "caption": "Recorded CFD field"
+  },
+  "fluidlab-particles.png": {
+    "repository": "physical-ai-simulators",
+    "path": "assets/readme/fluidlab-provided-actual-particles.png",
+    "sha256": "71828488da687f1d876e19f6bc483b5fe569dea6b107526da4167170bb94b900",
+    "caption": "Recorded particle state"
+  },
+  "instinct-libero.png": {
+    "repository": "physical-ai-simulators",
+    "path": "assets/readme/instinct-provided-libero.png",
+    "sha256": "381c20bf69a23aa660a90bbcaac324efa4a9cc5155a099c0c44525e7571564c1",
+    "caption": "Native LIBERO camera"
+  },
+  "gsplat-garden.png": {
+    "repository": "physical-ai-simulators",
+    "path": "assets/readme/gsplat-provided-garden.png",
+    "sha256": "fd588ca4539210446eb0ad2fc207e797c4c8db18082bec7e00a3610967e58498",
+    "caption": "Garden rasterization"
+  },
+  "openvla-feedback.png": {
+    "repository": "physical-ai-evaluation",
+    "path": "assets/openvla-libero-end.png",
+    "sha256": "e5af6fe373bd670909b72d725be3d0b551af0439d450102dafc2688806bf61d4",
+    "caption": "Connected LIBERO feedback example"
+  },
+  "pi05-feedback.png": {
+    "repository": "physical-ai-evaluation",
+    "path": "assets/pi05-libero-end.png",
+    "sha256": "7cd047fe34053b447bf7881423c3322af4f95ac6ab3bc4c0dbc8e3e7e3b7bf6a",
+    "caption": "Connected LIBERO feedback example"
+  },
+  "alpamayo-2-edge-input.png": {
+    "repository": "physical-ai-policies",
+    "path": "recipes/driving/alpamayo-2-edge/evidence/recorded-input.png",
+    "sha256": "c833e8601875aeb368d695c6af5e00e490447716ae4d99fe155d885ce7f3a67b",
+    "caption": "Recorded native camera input"
+  },
+  "alpamayo-1.5-input.png": {
+    "repository": "physical-ai-policies",
+    "path": "recipes/driving/alpamayo-1.5/evidence/recorded-input.png",
+    "sha256": "ec790399dfe3a9273778561b4af93d6242d9ba49d8ae25db31ca5038b2b453d7",
+    "caption": "Recorded native camera input"
+  },
+  "alpamayo-2-super-input.png": {
+    "repository": "physical-ai-policies",
+    "path": "recipes/driving/alpamayo-2-super/evidence/recorded-input.png",
+    "sha256": "ec790399dfe3a9273778561b4af93d6242d9ba49d8ae25db31ca5038b2b453d7",
+    "caption": "Recorded native camera input"
+  },
+  "feedback-mile-rssm.png": {
+    "repository": "physical-ai-evaluation",
+    "path": "assets/mile-bev-05.png",
+    "sha256": "d4108655a618fbefa6164ec07bcafeaeaab625cc220fb2f1f418607d5c74ba62",
+    "caption": "Native learned-state feedback"
+  },
+  "feedback-openvla-libero.png": {
+    "repository": "physical-ai-evaluation",
+    "path": "assets/openvla-libero-end.png",
+    "sha256": "e5af6fe373bd670909b72d725be3d0b551af0439d450102dafc2688806bf61d4",
+    "caption": "GPU policy; CPU physics and rendering"
+  },
+  "feedback-pi05-libero.png": {
+    "repository": "physical-ai-evaluation",
+    "path": "assets/pi05-libero-end.png",
+    "sha256": "7cd047fe34053b447bf7881423c3322af4f95ac6ab3bc4c0dbc8e3e7e3b7bf6a",
+    "caption": "GPU policy; CPU physics and rendering"
   }
 }
