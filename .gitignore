@@ -5,4 +5,4 @@ __pycache__/
 .env.*
 .impeccable/review/
 .impeccable/mocks/
-.impeccable/review-viewport/
+.impeccable/review-*/
