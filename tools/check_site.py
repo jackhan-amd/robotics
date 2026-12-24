@@ -30,9 +30,8 @@ def main():
  for name,record in json.loads((ROOT/'assets/images/manifest.json').read_text()).items():
   if hashlib.sha256((ROOT/'assets/images'/name).read_bytes()).hexdigest()!=record['sha256']:errors.append('Changed capture: '+name)
  coverage=json.loads((ROOT/'data/coverage.json').read_text())
- assert len(coverage['repositories'])==4 and len(coverage['simulator_paths'])==12 and len(coverage['world_model_profiles'])==6 and len(coverage['feedback'])==3
- for repo,record in coverage['repositories'].items():
-  if not re.fullmatch('[0-9a-f]{40}',record['commit']):errors.append('Mutable review revision: '+repo)
+ assert len(coverage['repositories'])==4 and len(coverage['simulator_paths'])==12 and len(coverage['world_models'])==3 and len(coverage['feedback'])==3
+
  for path in ROOT.rglob('*'):
   if not path.is_file() or any(p in {'.git','.runtime','.impeccable','__pycache__'} for p in path.relative_to(ROOT).parts):continue
   if path.suffix not in {'.html','.css','.js','.md','.json','.py','.yml'}:continue
@@ -40,6 +39,12 @@ def main():
   if re.search(r'\b(?:s[l]urm|s[b]atch|t[h]era[A-Za-z0-9_-]*)\b|/(?:mnt|home)/[A-Za-z0-9]|[A-Za-z]:[\\/]Users[\\/]|hf_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}',text,re.I):errors.append('Private deployment value in '+str(path.relative_to(ROOT)))
   if path.suffix=='.py':ast.parse(text)
   if path.suffix=='.json':json.loads(text)
+ text=(ROOT/'index.html').read_text(encoding='utf-8')
+ for obsolete in ['Smoke passed','Clone the selected feedback integrations','The next iteration','Coverage and source revisions']:
+  if obsolete in text:errors.append('Obsolete public presentation: '+obsolete)
+ serialized=json.dumps(coverage)
+ for metric in ['throughput','latency','requests_per_s','mean_latency_s']:
+  if metric in serialized:errors.append('Performance field in public catalog: '+metric)
  if errors:raise SystemExit('\n'.join(errors))
  print('CHECK_PASS: page targets, 16 policy rows, 4 stages, reviewed coverage, capture hashes, syntax and publication privacy. No GPU execution.')
 if __name__=='__main__':main()

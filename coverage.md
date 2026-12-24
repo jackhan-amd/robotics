@@ -1,40 +1,25 @@
-# Coverage review
+# Physical AI project guide
 
-Reviewed on 23 December 2026 against the source revisions in
-[data/coverage.json](data/coverage.json). The review compares accepted records,
-recipe links, numerical scope and public documentation. No GPU experiment was
-rerun during this documentation review.
+Use the latest project instructions for setup, example inputs and execution.
+The public website presents capabilities and application images without
+throughput, latency or benchmark figures.
 
-| Repository | Accepted work represented | Evidence |
-|---|---|---|
-| robotics-simulators | Eight physics components and a separate GSplat renderer; twelve supplied-workload/backend paths with environment or camera scaling | [Parameters](https://github.com/jackhan-amd/robotics-simulators/blob/main/docs/benchmark-parameters.md), [recipes](https://github.com/jackhan-amd/robotics-simulators/blob/main/docs/benchmark-recipes.md) |
-| robotics-policies | Eight robotics and eight driving models; all 48 inference/serving/fine-tuning catalog references resolve to reviewed same-model configurations | [Model catalog](https://github.com/jackhan-amd/robotics-policies/blob/main/configs/models.json), [reviewed records](https://github.com/jackhan-amd/robotics-policies/blob/main/configs/reviewed-smokes.json) |
-| robotics-worldmodels | Vista, Cosmos and MILE; three native smoke scopes and six resident-model performance profiles | [Reviewed results](https://github.com/jackhan-amd/robotics-worldmodels/blob/main/configs/reviewed-results.json) |
-| robotics-evaluation | OpenVLA/LIBERO, pi0.5/LIBERO and MILE actor/RSSM; accepted adapter hashes match the reviewed code | [Results](https://github.com/jackhan-amd/robotics-evaluation/blob/main/configs/reviewed-smokes.json) |
+| Project | Workflows |
+|---|---|
+| [physical-ai-simulators](https://github.com/jackhan-amd/physical-ai-simulators) | Engine setup, simulation and rendering examples |
+| [physical-ai-policies](https://github.com/jackhan-amd/physical-ai-policies) | Robot and driving-model execution, service interfaces and fine-tuning |
+| [physical-ai-worldmodels](https://github.com/jackhan-amd/physical-ai-worldmodels) | Released-checkpoint future prediction |
+| [physical-ai-evaluation](https://github.com/jackhan-amd/physical-ai-evaluation) | Selected action and observation feedback examples |
 
-Inference, serving and fine-tuning remain independent validation states. Their
-48 references reuse some of the 33 reviewed policy configurations; they are not
-48 distinct experiments. Policy inference and adaptation cover short native or
-documented paths, including a reconstructed OpenDriveVLA supervised loop.
-The simulator study's 64 primary environment configurations and earlier
-50-record baseline overlap in six MJWarp measurements. They must not be added
-as independent totals. Raw runs and the full generated report remain local.
+O identifies a verified execution path. X identifies a path not verified. The
+page combines inference and service checks under execution; each model project
+keeps their interface boundaries separate. Fine-tuning applies to learned model
+weights and is separate from physics-engine simulation.
 
-## Corrections during review
+Images identify actual recorded inputs or saved model outputs. A recorded camera
+input is not a predicted future. Some headless checks have no saved scene image;
+the page marks those images as not captured instead of substituting another run.
 
-The policy and world-model integration pages described feedback work as planned.
-They now point to the three accepted checks in robotics-evaluation. Vista's image
-manifest used a Cosmos-specific scope string for two Vista frames; that metadata
-now identifies the actual Vista smoke. Image pixels and numerical results did
-not change. All four repository READMEs link the series and this project guide.
-
-## Boundaries that still apply
-
-- LIBERO physics and OSMesa rendering are CPU workloads in the two feedback checks; model inference is on GPU.
-- MILE's native feedback check is learned latent imagination with diagnostic inputs, without physical driving.
-- Standalone world-model timings retain their historical configuration; the packaged staging layout has no fresh standalone GPU replay.
-- FluidLab measures forward simulation; GSplat measures forward rasterization. Their training or gradient performance was not measured.
-- World-model fine-tuning, full pretraining, task-success rates, driving quality and production readiness have no accepted result in this series.
-
-Longer feedback-loop performance and quality evaluation can use the documented
-interfaces, but require their own reviewed inputs, metrics and execution evidence.
+The target platform is MI300X (gfx942). ROCm software versions remain associated
+with their recorded model configuration. Runtime data and original logs are kept
+outside the published source tree.

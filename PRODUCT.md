@@ -1,5 +1,5 @@
 <!-- impeccable:product-schema 1 -->
-# Robotics on ROCm
+# Physical AI with ROCm
 
 ## Purpose
 Explain the tested robotics and autonomous-driving workflow across four public
@@ -31,3 +31,9 @@ Pages at /robotics/. Keep source free of private compute details and credentials
 ## Success
 Readers understand where ROCm was exercised, choose the repository they need,
 and can distinguish measured results from future experiments.
+
+## Public presentation
+Keep the existing visual identity. Use O/X execution markers and target-platform
+labels. Do not publish throughput, latency or benchmark figures on the website.
+Show application images and latest project links, without a revision table or
+a generic next-iteration narrative.

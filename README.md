@@ -1,4 +1,4 @@
-# Robotics on ROCm
+# Physical AI with ROCm
 
 A project guide for robotics, autonomous-driving and ML engineers evaluating
 ROCm. The public page connects simulation, policy inference and fine-tuning,
@@ -8,10 +8,10 @@ Visit [jackhan-amd.github.io/robotics](https://jackhan-amd.github.io/robotics/).
 
 ## Series
 
-- [robotics-simulators](https://github.com/jackhan-amd/robotics-simulators): GPU physics, rendering and supplied-workload scaling.
-- [robotics-policies](https://github.com/jackhan-amd/robotics-policies): robot and driving inference, serving and fine-tuning.
-- [robotics-worldmodels](https://github.com/jackhan-amd/robotics-worldmodels): native future-generation recipes and benchmarks.
-- [robotics-evaluation](https://github.com/jackhan-amd/robotics-evaluation): selected feedback checks with pinned component submodules.
+- [physical-ai-simulators](https://github.com/jackhan-amd/physical-ai-simulators): GPU physics, rendering and supplied-workload scaling.
+- [physical-ai-policies](https://github.com/jackhan-amd/physical-ai-policies): robot and driving inference, serving and fine-tuning.
+- [physical-ai-worldmodels](https://github.com/jackhan-amd/physical-ai-worldmodels): native future-generation recipes and benchmarks.
+- [physical-ai-evaluation](https://github.com/jackhan-amd/physical-ai-evaluation): selected feedback checks with pinned component submodules.
 
 [Coverage notes](coverage.md) and [machine-readable coverage](data/coverage.json)
 link the page's claims to reviewed records. This guide makes no new GPU result,
@@ -21,7 +21,7 @@ world-model training or task-quality claim.
 
 The site is static HTML, CSS and JavaScript. It needs no package installation.
 `templates/index.html` holds page prose; `tools/build_catalog.py` inserts the
-policy inventory, simulator snapshot and reviewed repository revisions.
+model inventory, example coverage and current project links.
 Clone the four component repositories as siblings of this checkout, then run:
 
 ```bash

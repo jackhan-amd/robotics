@@ -1,4 +1,4 @@
-# Robotics on ROCm design
+# Physical AI with ROCm design
 
 A technical field guide for engineers evaluating a workflow. Read mode, built
 in code. The light reading surface uses dark ink, an oxblood accent and a quiet

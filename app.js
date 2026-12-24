@@ -1,9 +1,9 @@
 'use strict';
 const stageContent = {
-  simulate: {status:'Measured GPU workloads', title:'Start with a supplied scene.', body:'Run a pinned example, confirm its GPU backend and numerical checks, then scale the environment count. The simulator series covers rigid bodies, particles, fluids and a separate Gaussian renderer.', repo:'robotics-simulators', action:'Open simulator recipes'},
-  adapt: {status:'Reviewed inference, serving and adaptation smokes', title:'Start from a released checkpoint.', body:'Exercise native inputs and outputs, send a real serving request, then run a bounded fine-tuning path. Sixteen robot and driving models have reviewed checks. Three optimizer updates establish execution and reload behavior; convergence and task quality need longer evaluation.', repo:'robotics-policies', action:'Open policy recipes'},
-  predict: {status:'Standalone inference and resident-model benchmarks', title:'Generate a possible future.', body:'Vista predicts driving frames, Cosmos generates native multiview video and MILE imagines BEV/action states. Six MI300X timing profiles keep their native output units and timing boundaries. World-model fine-tuning remains a next experiment.', repo:'robotics-worldmodels', action:'Open world-model recipes'},
-  evaluate: {status:'Reviewed bounded feedback smokes', title:'Feed the next state back into the policy.', body:'OpenVLA/LIBERO and pi0.5/LIBERO verify fresh observation/action feedback. The policy runs on GPU; these LIBERO physics and rendering paths run on CPU. MILE checks native actor/RSSM latent feedback on GPU. Task-success rates and feedback throughput were not measured.', repo:'robotics-evaluation', action:'Open feedback recipes'}
+  simulate: {status:'Verified example execution', title:'Start with a supplied scene.', body:'Run a supplied scene with its pinned backend and numerical checks. The simulator projects separate setup, simulation and benchmark tools; fine-tuning belongs to learned models.', repo:'physical-ai-simulators', action:'Open simulator recipes'},
+  adapt: {status:'Reviewed inference, serving and adaptation smokes', title:'Start from a released checkpoint.', body:'Exercise native inputs and outputs, send a real serving request, then run a bounded fine-tuning path. Robot and driving projects separate model execution, service interfaces and fine-tuning from released weights.', repo:'physical-ai-policies', action:'Open policy recipes'},
+  predict: {status:'Released-checkpoint inference', title:'Generate a possible future.', body:'Vista predicts driving frames, Cosmos generates native multiview video and MILE imagines BEV/action states. Open each model project for its recorded software and native inputs. World-model fine-tuning is not included.', repo:'physical-ai-worldmodels', action:'Open world-model recipes'},
+  evaluate: {status:'Reviewed bounded feedback smokes', title:'Feed the next state back into the policy.', body:'OpenVLA/LIBERO and pi0.5/LIBERO verify fresh observation/action feedback. The policy runs on GPU; these LIBERO physics and rendering paths run on CPU. MILE checks native actor/RSSM latent feedback on GPU. The examples verify action and state feedback.', repo:'physical-ai-evaluation', action:'Open feedback recipes'}
 };
 const stageButtons = [...document.querySelectorAll('[data-stage]')];
 function selectStage(button) {
@@ -35,7 +35,7 @@ filters.hidden = false; count.hidden = false;
 function filterModels(button) {
   rows.forEach(row => {row.hidden = button.dataset.domain !== 'all' && row.dataset.domain !== button.dataset.domain;});
   filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  count.textContent = rows.filter(row => !row.hidden).length + ' reviewed models shown';
+  count.textContent = rows.filter(row => !row.hidden).length + ' models shown';
 }
 filterButtons.forEach(button => button.addEventListener('click', () => filterModels(button)));
 filterModels(filterButtons[0]);

@@ -1,22 +1,17 @@
 {
-  "reviewed_on": "2026-12-23",
-  "scope": "Accepted public configurations; repository checks only, no new GPU execution",
+  "target_platform": "MI300X (gfx942)",
   "repositories": {
-    "robotics-simulators": {
-      "commit": "e2efad9b8789ed54e93cc2e668e5e683274d6af3",
-      "url": "https://github.com/jackhan-amd/robotics-simulators"
+    "physical-ai-simulators": {
+      "url": "https://github.com/jackhan-amd/physical-ai-simulators"
     },
-    "robotics-policies": {
-      "commit": "b98e0633e75b30c8e53bb86bf97c386cb9f7ac76",
-      "url": "https://github.com/jackhan-amd/robotics-policies"
+    "physical-ai-policies": {
+      "url": "https://github.com/jackhan-amd/physical-ai-policies"
     },
-    "robotics-worldmodels": {
-      "commit": "c5b25b2be152e688a427bc27e5904a801da42695",
-      "url": "https://github.com/jackhan-amd/robotics-worldmodels"
+    "physical-ai-worldmodels": {
+      "url": "https://github.com/jackhan-amd/physical-ai-worldmodels"
     },
-    "robotics-evaluation": {
-      "commit": "8f33c04c128bfb73d0fee33e139b2beec61790cf",
-      "url": "https://github.com/jackhan-amd/robotics-evaluation"
+    "physical-ai-evaluation": {
+      "url": "https://github.com/jackhan-amd/physical-ai-evaluation"
     }
   },
   "policies": [
@@ -24,580 +19,280 @@
       "id": "openvla",
       "name": "OpenVLA",
       "domain": "robotics",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/robotics/openvla.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "openvla-instinct-native-rest",
-        "fine_tuning": "openvla-instinct-native-libero-lora3",
-        "serving": "openvla-instinct-native-rest"
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2 execution / 6.2 fine-tuning",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openvla/README.md",
+      "image": {
+        "url": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/assets/openvla-libero-end.png",
+        "kind": "Feedback image"
       }
     },
     {
       "id": "pi0",
       "name": "pi0",
       "domain": "robotics",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/robotics/openpi.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "pi0-instinct-native-websocket",
-        "fine_tuning": "pi0-instinct-native-aloha-ft3",
-        "serving": "pi0-instinct-native-websocket"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openpi/README.md"
     },
     {
       "id": "pi05",
       "name": "pi0.5",
       "domain": "robotics",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/robotics/openpi.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "pi05-instinct-native-websocket",
-        "fine_tuning": "pi05-instinct-native-libero-ft3",
-        "serving": "pi05-instinct-native-websocket"
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/openpi/README.md",
+      "image": {
+        "url": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/assets/pi05-libero-end.png",
+        "kind": "Feedback image"
       }
     },
     {
       "id": "smolvla",
       "name": "SmolVLA",
       "domain": "robotics",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/robotics/lerobot.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "smolvla-instinct-rocm72-ft3",
-        "fine_tuning": "smolvla-instinct-rocm72-ft3",
-        "serving": "smolvla-instinct-native-zenoh"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/smolvla/README.md"
     },
     {
       "id": "groot-n1.7",
       "name": "Isaac GR00T N1.7",
       "domain": "robotics",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/robotics/groot.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "groot-n17-instinct-native-zmq",
-        "fine_tuning": "groot-n17-instinct-droid-ft3",
-        "serving": "groot-n17-instinct-native-zmq"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/groot/README.md"
     },
     {
       "id": "octo",
       "name": "Octo",
       "domain": "robotics",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/robotics/octo.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "octo-instinct-websocket-adapter",
-        "fine_tuning": "octo-instinct-aloha-ft3",
-        "serving": "octo-instinct-websocket-adapter"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "6.3.4",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/octo/README.md"
     },
     {
       "id": "fastwam",
       "name": "FastWAM baseline",
       "domain": "robotics",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/robotics/faster-action-models.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "fastwam-instinct-native-websocket",
-        "fine_tuning": "fastwam-instinct-native-libero-ft3",
-        "serving": "fastwam-instinct-native-websocket"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/faster-action-models/README.md"
     },
     {
       "id": "dit4dit",
       "name": "DiT4DiT baseline",
       "domain": "robotics",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/robotics/faster-action-models.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "dit4dit-instinct-native-websocket",
-        "fine_tuning": "dit4dit-instinct-native-libero-ft3",
-        "serving": "dit4dit-instinct-native-websocket"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/robotics/faster-action-models/README.md"
     },
     {
       "id": "alpamayo-2-edge",
       "name": "Alpamayo 2 Edge",
       "domain": "driving",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/driving/alpamayo2-edge.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "alpamayo-2-edge-instinct-recorded-websocket",
-        "fine_tuning": "alpamayo-edge-instinct-native-joint-ft3",
-        "serving": "alpamayo-2-edge-instinct-recorded-websocket"
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-edge/README.md",
+      "image": {
+        "url": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-edge/evidence/recorded-input.png",
+        "kind": "Recorded input"
       }
     },
     {
       "id": "alpamayo-1.5",
       "name": "Alpamayo 1.5",
       "domain": "driving",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/driving/alpamayo1.5.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "alpamayo-15-instinct-recorded-websocket",
-        "fine_tuning": "alpamayo15-instinct-native-nav-expert-ft3",
-        "serving": "alpamayo-15-instinct-recorded-websocket"
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-1.5/README.md",
+      "image": {
+        "url": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-1.5/evidence/recorded-input.png",
+        "kind": "Recorded input"
       }
     },
     {
       "id": "alpamayo-2-super",
       "name": "Alpamayo 2 Super",
       "domain": "driving",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/driving/alpamayo2.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "alpamayo-2-super-instinct-recorded-websocket",
-        "fine_tuning": "alpamayo-super-instinct-native-expert-ft3",
-        "serving": "alpamayo-2-super-instinct-recorded-websocket"
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-super/README.md",
+      "image": {
+        "url": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/alpamayo-2-super/evidence/recorded-input.png",
+        "kind": "Recorded input"
       }
     },
     {
       "id": "autovla",
       "name": "AutoVLA",
       "domain": "driving",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/driving/autovla.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "autovla-instinct-websocket-adapter",
-        "fine_tuning": "autovla-instinct-native-no-cot-ft3",
-        "serving": "autovla-instinct-websocket-adapter"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/autovla/README.md"
     },
     {
       "id": "unidrivevla",
       "name": "UniDriveVLA Base",
       "domain": "driving",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/driving/unidrivevla.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "unidrivevla-instinct-native-head-websocket",
-        "fine_tuning": "unidrivevla-instinct-native-mini-ft3",
-        "serving": "unidrivevla-instinct-native-head-websocket"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "6.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/unidrivevla/README.md"
     },
     {
       "id": "opendrivevla",
       "name": "OpenDriveVLA",
       "domain": "driving",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/driving/opendrivevla.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "opendrivevla-instinct-native-vision-websocket",
-        "fine_tuning": "opendrivevla-instinct-reconstructed-sft3",
-        "serving": "opendrivevla-instinct-native-vision-websocket"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "6.2.4",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/opendrivevla/README.md"
     },
     {
       "id": "simlingo",
       "name": "SimLingo",
       "domain": "driving",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/driving/simlingo.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "simlingo-instinct-websocket-adapter",
-        "fine_tuning": "simlingo-instinct-native-driving-ft3",
-        "serving": "simlingo-instinct-websocket-adapter"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "6.2.4",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/simlingo/README.md"
     },
     {
       "id": "diffusiondrive",
       "name": "DiffusionDrive",
       "domain": "driving",
-      "recipe": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/recipes/driving/diffusiondrive.md",
-      "workflows": {
-        "inference": "SMOKE_PASS",
-        "fine_tuning": "SMOKE_PASS",
-        "serving": "SMOKE_PASS"
-      },
-      "configurations": {
-        "inference": "diffusiondrive-instinct-websocket-adapter",
-        "fine_tuning": "diffusiondrive-instinct-native-mini-ft3",
-        "serving": "diffusiondrive-instinct-websocket-adapter"
-      }
+      "execution": true,
+      "finetuning": true,
+      "target_gpu": "MI300X (gfx942)",
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-policies/blob/main/recipes/driving/diffusiondrive/README.md"
     }
   ],
   "simulator_paths": [
     {
-      "backend": "MuJoCo MJX-JAX",
-      "workload": "Humanoid",
-      "envs": "65,536",
-      "throughput": "485,624.779",
-      "unit": "env-steps/s"
+      "component": "MuJoCo MJX-JAX",
+      "example": "Humanoid",
+      "execution": true
     },
     {
-      "backend": "MuJoCo MJWarp",
-      "workload": "Humanoid",
-      "envs": "65,536",
-      "throughput": "4,940,426.031",
-      "unit": "env-steps/s"
+      "component": "MuJoCo MJWarp",
+      "example": "Humanoid",
+      "execution": true
     },
     {
-      "backend": "Instinct Sim",
-      "workload": "LIBERO spatial task 0",
-      "envs": "32",
-      "throughput": "1,183.118",
-      "unit": "env-steps/s"
+      "component": "Instinct Sim",
+      "example": "LIBERO spatial task 0",
+      "execution": true
     },
     {
-      "backend": "Genesis World",
-      "workload": "Franka",
-      "envs": "65,536",
-      "throughput": "3,941,084.509",
-      "unit": "env-steps/s"
+      "component": "Genesis World",
+      "example": "Franka",
+      "execution": true
     },
     {
-      "backend": "Genesis World",
-      "workload": "SPH liquid / rigid coupling",
-      "envs": "8",
-      "throughput": "35.104",
-      "unit": "env-steps/s"
+      "component": "Genesis World",
+      "example": "SPH liquid / rigid coupling",
+      "execution": true
     },
     {
-      "backend": "Project Chrono",
-      "workload": "FSI-SPH DamBreak",
-      "envs": "4",
-      "throughput": "2,064.136",
-      "unit": "env-steps/s"
+      "component": "Project Chrono",
+      "example": "FSI-SPH DamBreak",
+      "execution": true
     },
     {
-      "backend": "Project Chrono",
-      "workload": "DEM repose",
-      "envs": "4",
-      "throughput": "0.119",
-      "unit": "env-advance-calls/s (1 ms)"
+      "component": "Project Chrono",
+      "example": "DEM repose",
+      "execution": true
     },
     {
-      "backend": "AMReX incflo",
-      "workload": "2D lid-driven cavity",
-      "envs": "4",
-      "throughput": "60.568",
-      "unit": "env-steps/s"
+      "component": "AMReX incflo",
+      "example": "2D lid-driven cavity",
+      "execution": true
     },
     {
-      "backend": "nekRS",
-      "workload": "Taylor\u2013Green vortex, Re=1600",
-      "envs": "4",
-      "throughput": "23.986",
-      "unit": "env-steps/s"
+      "component": "nekRS",
+      "example": "Taylor\u2013Green vortex, Re=1600",
+      "execution": true
     },
     {
-      "backend": "FluidLab",
-      "workload": "MixingEnv, forward only",
-      "envs": "4",
-      "throughput": "9.650",
-      "unit": "env-steps/s"
+      "component": "FluidLab",
+      "example": "MixingEnv, forward only",
+      "execution": true
     },
     {
-      "backend": "Taichi Lang",
-      "workload": "MPM88 liquid",
-      "envs": "8",
-      "throughput": "3,967.819",
-      "unit": "env-steps/s"
+      "component": "Taichi Lang",
+      "example": "MPM88 liquid",
+      "execution": true
     },
     {
-      "backend": "GSplat",
-      "workload": "Garden fixture, forward rasterization",
-      "envs": "32",
-      "throughput": "6,754.008",
-      "unit": "camera-frames/s"
+      "component": "GSplat",
+      "example": "Garden fixture, forward rasterization",
+      "execution": true
     }
   ],
-  "world_models": {
-    "vista": {
-      "status": "PASS",
-      "scope": "Official IMG example; one generated clip; no driving/control accuracy claim"
+  "world_models": [
+    {
+      "id": "vista",
+      "execution": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-worldmodels/blob/main/recipes/driving/vista/README.md"
     },
-    "mile": {
-      "status": "MODEL_ONLY_PASS",
-      "scope": "Checkpoint-backed native observe_and_imagine; repeated publisher demo RGB with diagnostic zero route/speed/GPS/action inputs and nominal camera geometry; NOT CARLA closed-loop or driving accuracy"
+    {
+      "id": "mile",
+      "execution": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-worldmodels/blob/main/recipes/driving/mile/README.md"
     },
-    "cosmos": {
-      "status": "PASS",
-      "scope": "Publisher native seven-camera video2world example; one denoising step; full checkpoints, COSMOS_SMOKE=0; output quality not evaluated"
+    {
+      "id": "cosmos",
+      "execution": true,
+      "rocm": "7.2",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-worldmodels/blob/main/recipes/driving/cosmos/README.md"
     }
-  },
-  "world_model_profiles": {
-    "cosmos-1": {
-      "status": "PASS",
-      "parameters": {
-        "batch": 1,
-        "views": 7,
-        "frames_per_view": 29,
-        "decoded_frames": 203,
-        "width": 1280,
-        "height": 720,
-        "denoising_steps": 1,
-        "seed": 0,
-        "guidance": 3,
-        "fps": 30,
-        "context_parallel_size": 1,
-        "input_reset": "deep copy outside timed requests"
-      },
-      "mean_latency_s": 63.4084289422802,
-      "throughput": {
-        "decoded_view_frames_per_s": 3.2014671138562356
-      }
-    },
-    "cosmos-35": {
-      "status": "PASS",
-      "parameters": {
-        "batch": 1,
-        "views": 7,
-        "frames_per_view": 29,
-        "decoded_frames": 203,
-        "width": 1280,
-        "height": 720,
-        "denoising_steps": 35,
-        "seed": 0,
-        "guidance": 3,
-        "fps": 30,
-        "context_parallel_size": 1,
-        "input_reset": "deep copy outside timed requests"
-      },
-      "mean_latency_s": 1431.5664545123389,
-      "throughput": {
-        "decoded_view_frames_per_s": 0.1418027080476342
-      }
-    },
-    "mile-model": {
-      "status": "PASS",
-      "parameters": {
-        "batch": 1,
-        "context_frames": 6,
-        "future_steps": 6,
-        "initial_seed": 23,
-        "parameter_dtypes": [
-          "torch.float32"
-        ]
-      },
-      "mean_latency_s": 0.05810429345994025,
-      "throughput": {
-        "future_states_per_s": 103.26259287769626
-      }
-    },
-    "mile-pipeline": {
-      "status": "PASS",
-      "parameters": {
-        "batch": 1,
-        "context_frames": 6,
-        "future_steps": 6,
-        "initial_seed": 23,
-        "parameter_dtypes": [
-          "torch.float32"
-        ]
-      },
-      "mean_latency_s": 0.05834272953473183,
-      "throughput": {
-        "future_states_per_s": 102.84057752951306
-      }
-    },
-    "vista-10": {
-      "status": "PASS",
-      "parameters": {
-        "batch": 1,
-        "frames": 25,
-        "conditioning_frames": 1,
-        "width": 1024,
-        "height": 576,
-        "denoising_steps": 10,
-        "initial_seed": 23,
-        "lowvram_mode": false,
-        "playback_fps": 10
-      },
-      "mean_latency_s": 18.582177618984133,
-      "throughput": {
-        "decoded_frames_per_s": 1.3453751499210307,
-        "unconditioned_frame_slots_per_s": 1.2915601439241895
-      }
-    },
-    "vista-50": {
-      "status": "PASS",
-      "parameters": {
-        "batch": 1,
-        "frames": 25,
-        "conditioning_frames": 1,
-        "width": 1024,
-        "height": 576,
-        "denoising_steps": 50,
-        "initial_seed": 23,
-        "lowvram_mode": false,
-        "playback_fps": 10
-      },
-      "mean_latency_s": 62.27444441826083,
-      "throughput": {
-        "decoded_frames_per_s": 0.4014487842250298,
-        "unconditioned_frame_slots_per_s": 0.3853908328560286
-      }
-    }
-  },
+  ],
   "feedback": {
     "mile-rssm": {
-      "status": "SMOKE_PASS",
+      "execution": true,
       "category": "action_worldmodel",
-      "pair": "MILE native actor + MILE RSSM",
-      "device_family": "AMD Instinct",
-      "backend": "ROCm",
-      "visible_gpus": 1,
-      "steps": 6,
-      "actor_action_matches_transition": true,
-      "consecutive_latent_feedback_exact": true,
-      "finite_gpu_actions_states": true,
-      "action_conditioning_probe": {
-        "steering": [
-          -0.5,
-          0.5
-        ],
-        "identical_initial_state_and_noise": true,
-        "max_latent_difference": 25.17516326904297
-      },
-      "input": "Publisher demo GIF repeated for native context, diagnostic vehicle inputs and nominal geometry",
-      "scope": "Native learned latent imagination loop; no physical driving or task-success result"
+      "recipe": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/recipes/driving/mile-rssm/README.md"
     },
     "openvla-libero": {
-      "status": "SMOKE_PASS",
+      "execution": true,
       "category": "action_simulator",
-      "pair": "OpenVLA + LIBERO",
-      "device_family": "AMD Instinct",
-      "policy_backend": "ROCm",
-      "physics_backend": "MuJoCo CPU",
-      "render_backend": "OSMesa CPU",
-      "task_suite": "libero_spatial",
-      "task_id": 0,
-      "initial_state": 0,
-      "task": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-      "seed": 7,
-      "environment_seed": 0,
-      "settle_steps": 10,
-      "policy_steps": 3,
-      "checkpoint_scope": "Full merged checkpoint from prior three-update native LIBERO adaptation; not a task-quality baseline",
-      "normalization_key": "libero_spatial_no_noops",
-      "center_crop": false,
-      "attention": "eager",
-      "precision": "bfloat16",
-      "strict_loading_info": {
-        "missing_keys": [],
-        "unexpected_keys": [],
-        "mismatched_keys": [],
-        "error_msgs": []
-      },
-      "generated_new_tokens": [
-        7,
-        7,
-        7
-      ],
-      "gpu_generation_calls": 3,
-      "distinct_policy_pixel_inputs": 3,
-      "feedback_observations_new": true,
-      "actions_finite": true,
-      "state_changes": [
-        0.0006559049529245332,
-        0.0009122457953909275,
-        0.0012484457765447043
-      ],
-      "native_done_observed": false,
-      "task_success_evaluation": "NOT_RUN",
-      "performance_benchmark": "NOT_RUN",
-      "local_policy_service_stopped": true
+      "recipe": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/recipes/robotics/openvla-libero/README.md"
     },
     "pi05-libero": {
-      "status": "SMOKE_PASS",
+      "execution": true,
       "category": "action_simulator",
-      "pair": "pi0.5 + LIBERO",
-      "device_family": "AMD Instinct",
-      "policy_backend": "ROCm",
-      "strict_checkpoint_load": true,
-      "parameters_on_gpu": true,
-      "physics_backend": "MuJoCo CPU",
-      "render_backend": "OSMesa CPU",
-      "task_suite": "libero_spatial",
-      "task_id": 0,
-      "initial_state": 0,
-      "task": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-      "seed": 7,
-      "settle_steps": 10,
-      "policy_replans": 3,
-      "executed_steps": 15,
-      "action_chunk_shape": [
-        10,
-        7
-      ],
-      "executed_chunk_prefix": 5,
-      "denoising_steps": 10,
-      "checkpoint_scope": "Prior three-update native LIBERO adaptation; not a task-quality baseline",
-      "distinct_feedback_requests": 3,
-      "finite_actions_states": true,
-      "max_state_change": 0.01011839746157803,
-      "native_done_observed": false,
-      "task_success_evaluation": "NOT_RUN",
-      "performance_benchmark": "NOT_RUN",
-      "local_policy_service_stopped": true
+      "recipe": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/recipes/robotics/pi05-libero/README.md"
     }
-  },
-  "evidence": {
-    "simulators": "https://github.com/jackhan-amd/robotics-simulators/blob/e2efad9b8789ed54e93cc2e668e5e683274d6af3/docs/benchmark-parameters.md",
-    "policies": "https://github.com/jackhan-amd/robotics-policies/blob/b98e0633e75b30c8e53bb86bf97c386cb9f7ac76/configs/reviewed-smokes.json",
-    "worldmodels": "https://github.com/jackhan-amd/robotics-worldmodels/blob/c5b25b2be152e688a427bc27e5904a801da42695/configs/reviewed-results.json",
-    "evaluation": "https://github.com/jackhan-amd/robotics-evaluation/blob/8f33c04c128bfb73d0fee33e139b2beec61790cf/configs/reviewed-smokes.json"
   }
 }
