@@ -29,7 +29,7 @@ def main():
    'pi05':('physical-ai-evaluation','assets/pi05-libero-end.png','Feedback image')}.get(model['id'])
   image=('<a href="'+url(evidence[0],evidence[1])+'">'+evidence[2]+'</a>') if evidence else 'Not captured'
   if evidence:entry['image']={'url':url(evidence[0],evidence[1]),'kind':evidence[2]}
-  rows.append('<tr data-domain="'+model['domain']+'"><th scope="row"><a href="'+entry['recipe']+'">'+html.escape(model['name'])+'</a></th><td>'+('Robotics' if model['domain']=='robotics' else 'Driving')+'</td><td>'+mark(execution)+'</td><td>'+mark(adapt)+'</td><td>MI300X (gfx942)</td><td>'+html.escape(runtime)+'</td><td>'+image+'</td></tr>')
+  rows.append('<tr data-domain="'+model['domain']+'"><th scope="row"><a href="'+entry['recipe']+'">'+html.escape(model['name'])+'</a>'+('<br><span class="model-image">'+image+'</span>' if evidence else '')+'</th><td>'+('Robotics' if model['domain']=='robotics' else 'Driving')+'</td><td>'+mark(execution)+'</td><td>'+mark(adapt)+'</td><td>MI300X (gfx942)</td><td>'+html.escape(runtime)+'</td></tr>')
  simtext=(repos['physical-ai-simulators']/'README.md').read_text(encoding='utf-8');sim=[]
  for line in simtext.splitlines():
   if line.startswith('| ') and any(unit in line for unit in ['env-steps/s','camera-frames/s','env-advance-calls/s']):
