@@ -14,3 +14,7 @@ never combine different workload units into a ranking.
 Use square table edges, fine rules and generous section spacing. No decorative
 icons, gradients or benchmark counters in the headline. Standard anchors,
 buttons, disclosure elements, visible keyboard focus and reduced-motion support.
+
+Application entries place the explanation before the figure: left to right on
+wide screens, top to bottom on phones. Figure letterboxing is transparent so
+original screenshots sit directly on the dark section without pale side bars.
