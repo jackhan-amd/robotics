@@ -37,3 +37,10 @@ Keep the existing visual identity. Use O/X execution markers and target-platform
 labels. Do not publish throughput, latency or benchmark figures on the website.
 Show application images and latest project links, without a revision table or
 a generic next-iteration narrative.
+
+## Reading workflow
+
+Explain the overall workflow in blog notes, then connect each role to projects
+and primary references. Model architecture is a topic of study rather than a
+required source-tree layout. Pi remains a policy. Device trials are separate
+experiments; this editorial workflow adds no target-device validation.

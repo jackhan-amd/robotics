@@ -34,9 +34,16 @@ def main():
  public=extend_catalog(ROOT,repos,public)
  (ROOT/'data/coverage.json').write_text(json.dumps(public,indent=2)+'\n',encoding='utf-8',newline='\n')
  template=(ROOT/'templates/index.html').read_text(encoding='utf-8')
- replacements={'CATALOG_FILTERS':render_filters(),'CATALOG_ROWS':render_rows(public['projects']),'PROJECT_DATA':json.dumps(public['projects'],ensure_ascii=True).replace('<','\\u003c')}
+ diagram='<div class="workflow-drawing">'+''.join((ROOT/'assets/diagrams'/name).read_text(encoding='utf-8') for name in ['physical-ai-workflow.svg','physical-ai-workflow-mobile.svg'])+'</div>'
+ replacements={'WORKFLOW_DIAGRAM':diagram,'CATALOG_FILTERS':render_filters(),'CATALOG_ROWS':render_rows(public['projects']),'PROJECT_DATA':json.dumps(public['projects'],ensure_ascii=True).replace('<','\\u003c')}
  for key,value in replacements.items():template=template.replace('{{'+key+'}}',value)
  assert '{{' not in template
  (ROOT/'index.html').write_text(template,encoding='utf-8',newline='\n')
+ for source in (ROOT/'templates/notes').glob('*.html'):
+  output=source.read_text(encoding='utf-8')
+  for key,value in replacements.items():output=output.replace('{{'+key+'}}',value)
+  assert '{{' not in output
+  target=ROOT/'notes'/source.name;target.parent.mkdir(exist_ok=True)
+  target.write_text(output,encoding='utf-8',newline='\n')
  print('BUILT:',len(public['projects']),'source-classified entries; no performance figures or commit revisions.')
 if __name__=='__main__':main()

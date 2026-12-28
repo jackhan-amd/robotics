@@ -44,3 +44,11 @@ The unified catalog reads `configs/project-tags.json` from each component.
 Classification is separate from execution evidence: adding a tag does not mark
 a project as tested. `catalog-filters.js` applies the same facet logic to all
 project types. World-model previews are displayed inline.
+
+## Reading notes
+
+The homepage links to a conceptual workflow diagram and short articles under
+`notes/`. Author prose in `templates/notes/`; the catalog build publishes those
+pages and inserts the shared diagrams from `assets/diagrams/`. Articles link to
+native project recipes and primary references. They do not reorganize component
+repositories or expand their validation claims.

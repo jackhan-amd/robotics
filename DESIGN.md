@@ -28,3 +28,9 @@ The validated catalog combines models, simulators, rendering and feedback
 examples. Filters combine project kind with domain, model family, physics or
 method, and workflow. Row tags select the matching facet. Actual image previews
 stay inline; entries without a saved image do not use a substitute.
+
+Reading notes precede the dense project catalog. The conceptual workflow uses
+labeled arrows and separate wide/narrow SVG layouts. Articles keep a
+70-character prose measure while the diagram can use the full content column.
+Project-role links retain native repository organization. Research references
+remain distinct from reviewed execution coverage.
