@@ -2,10 +2,10 @@
 import ast,hashlib,json,re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote,urlsplit
+from urllib.parse import unquote,urlsplit,parse_qs
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
- def __init__(self):super().__init__();self.ids=[];self.links=[];self.images=[];self.domains=[];self.stages=[];self.projects=[]
+ def __init__(self):super().__init__();self.ids=[];self.links=[];self.images=[];self.domains=[];self.stages=[];self.projects=[];self.workflow_links=[]
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if 'id' in a:self.ids.append(a['id'])
@@ -13,6 +13,7 @@ class Page(HTMLParser):
    value=a.get('href',a.get('src'))
    if value:self.links.append(value)
   if tag=='img':self.images.append(a)
+  if tag=='a' and 'data-workflow-node' in a:self.workflow_links.append(a)
   if tag=='tr' and 'data-domain' in a:self.domains.append(a['data-domain'])
   if tag=='tr' and 'data-project-id' in a:self.projects.append(a['data-project-id'])
   if tag=='button' and 'data-stage' in a:self.stages.append(a['data-stage'])
@@ -55,7 +56,18 @@ def main():
  for path in published:
   item=Page();item.feed(path.read_text(encoding='utf-8'));parsed[path.resolve()]=item
   if len(item.ids)!=len(set(item.ids)):errors.append('Duplicate id: '+str(path.relative_to(ROOT)))
+ presets=json.loads((ROOT/'data/workflow-links.json').read_text(encoding='utf-8'))
+ seen_nodes=set()
+ for preset in presets.values():
+  for key,value in preset['filters'].items():
+   if key not in coverage['taxonomy'] or value not in coverage['taxonomy'][key]:errors.append('Invalid workflow filter: '+key+'='+value)
  for path,item in parsed.items():
+  for a in item.workflow_links:
+   key=a['data-workflow-node'];seen_nodes.add(key)
+   if key not in presets:errors.append('Unknown workflow node: '+key);continue
+   u=urlsplit(a['href']);expected_query={k:[v] for k,v in {**presets[key]['filters'],'view':key}.items()}
+   if parse_qs(u.query)!=expected_query or u.fragment!='evidence':errors.append('Incorrect workflow destination: '+key)
+   if not a.get('aria-label') or a.get('tabindex')!='0':errors.append('Inaccessible workflow link: '+key)
   for link in item.links:
    u=urlsplit(link)
    if u.scheme or u.netloc:continue
@@ -65,6 +77,7 @@ def main():
    if u.fragment and target in parsed and u.fragment not in parsed[target].ids:errors.append('Missing reading anchor: '+link)
   for img in item.images:
    if not img.get('alt') or not img.get('width') or not img.get('height'):errors.append('Missing reading image attributes')
+ if seen_nodes!=set(presets):errors.append('Unlinked workflow role')
  if len(published)!=1+len(list((ROOT/'templates/notes').glob('*.html'))):errors.append('Article source/output mismatch')
  for path in (ROOT/'assets/diagrams').glob('*.svg'):
   import xml.etree.ElementTree as ET

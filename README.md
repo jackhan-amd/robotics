@@ -52,3 +52,14 @@ The homepage links to a conceptual workflow diagram and short articles under
 pages and inserts the shared diagrams from `assets/diagrams/`. Articles link to
 native project recipes and primary references. They do not reorganize component
 repositories or expand their validation claims.
+
+## Diagram navigation
+
+Diagram blocks link to combinations of catalog filters. The mapping lives in
+`data/workflow-links.json`; `Role` distinguishes policies from world models.
+Filters are reflected in the URL, including on reload and browser history
+navigation. Article diagrams use ordinary links to the same filtered catalog.
+The planning block shows related reasoning policies with an explicit scope note;
+it does not claim a reviewed standalone agent.
+
+The homepage links to official AMD Instinct product information, the ROCm software overview and ROCm documentation under **AMD platform resources**.

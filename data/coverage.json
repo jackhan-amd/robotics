@@ -1226,7 +1226,15 @@
     },
     "workflow": {
       "fine_tuning": "Fine-tuning",
-      "feedback": "Feedback"
+      "feedback": "Feedback",
+      "execution": "Execution"
+    },
+    "role": {
+      "policy": "Policy model",
+      "world_model": "World model",
+      "physics_engine": "Physics simulator",
+      "renderer": "Rendering library",
+      "feedback_example": "Feedback example"
     }
   }
 }

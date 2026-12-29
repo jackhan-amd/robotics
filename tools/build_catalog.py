@@ -35,13 +35,15 @@ def main():
  (ROOT/'data/coverage.json').write_text(json.dumps(public,indent=2)+'\n',encoding='utf-8',newline='\n')
  template=(ROOT/'templates/index.html').read_text(encoding='utf-8')
  diagram='<div class="workflow-drawing">'+''.join((ROOT/'assets/diagrams'/name).read_text(encoding='utf-8') for name in ['physical-ai-workflow.svg','physical-ai-workflow-mobile.svg'])+'</div>'
- replacements={'WORKFLOW_DIAGRAM':diagram,'CATALOG_FILTERS':render_filters(),'CATALOG_ROWS':render_rows(public['projects']),'PROJECT_DATA':json.dumps(public['projects'],ensure_ascii=True).replace('<','\\u003c')}
+ replacements={'WORKFLOW_DIAGRAM':diagram,'CATALOG_FILTERS':render_filters(),'CATALOG_ROWS':render_rows(public['projects']),'PROJECT_DATA':json.dumps(public['projects'],ensure_ascii=True).replace('<','\\u003c'),'WORKFLOW_LINK_DATA':json.dumps(load(ROOT/'data/workflow-links.json'),ensure_ascii=True).replace('<','\\u003c')}
  for key,value in replacements.items():template=template.replace('{{'+key+'}}',value)
+ template=template.replace('href="https://jackhan-amd.github.io/robotics/?','href="index.html?')
  assert '{{' not in template
  (ROOT/'index.html').write_text(template,encoding='utf-8',newline='\n')
  for source in (ROOT/'templates/notes').glob('*.html'):
   output=source.read_text(encoding='utf-8')
   for key,value in replacements.items():output=output.replace('{{'+key+'}}',value)
+  output=output.replace('href="https://jackhan-amd.github.io/robotics/?','href="../index.html?')
   assert '{{' not in output
   target=ROOT/'notes'/source.name;target.parent.mkdir(exist_ok=True)
   target.write_text(output,encoding='utf-8',newline='\n')

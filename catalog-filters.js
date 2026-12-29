@@ -1,9 +1,10 @@
 (function (root) {
   'use strict';
-  const defaults = {kind:'all', domain:'all', family:'all', physics:'all', workflow:'all', query:''};
+  const defaults = {kind:'all', role:'all', domain:'all', family:'all', physics:'all', workflow:'all', query:''};
   function matchesProject(project, input) {
     const filter = Object.assign({}, defaults, input);
     if (filter.kind !== 'all' && project.kind !== filter.kind) return false;
+    if (filter.role !== 'all' && project.role !== filter.role) return false;
     if (filter.family !== 'all' && project.kind !== 'model') return false;
     for (const pair of [['domain','domains'],['family','families'],['physics','physics'],['workflow','workflows']]) {
       if (filter[pair[0]] !== 'all' && !(project[pair[1]] || []).includes(filter[pair[0]])) return false;

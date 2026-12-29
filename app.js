@@ -31,16 +31,37 @@ const projectData = document.getElementById('project-data');
 if (projectData && globalThis.PhysicalAICatalog) {
   const projects = JSON.parse(projectData.textContent);
   const api = globalThis.PhysicalAICatalog;
+  const presets = JSON.parse(document.getElementById('workflow-link-data')?.textContent || '{}');
   const controls = document.querySelector('.catalog-controls');
   const buttons = [...document.querySelectorAll('[data-catalog-kind]')];
   const rows = [...document.querySelectorAll('[data-project-id]')];
-  const selects = Object.fromEntries(['domain','family','physics','workflow'].map(key => [key, document.getElementById('catalog-' + key)]));
+  const selects = Object.fromEntries(['role','domain','family','physics','workflow'].map(key => [key, document.getElementById('catalog-' + key)]));
   const query = document.getElementById('catalog-query');
   const count = document.querySelector('.catalog-count');
+  const context = document.getElementById('catalog-context');
   const reset = document.querySelector('.catalog-reset');
   const empty = document.querySelector('.catalog-empty');
   let kind = 'all';
+  let view = '';
   function readFilter() {return {kind, query:query.value, ...Object.fromEntries(Object.entries(selects).map(([key,input]) => [key,input.value]))};}
+  function syncAvailableFields() {
+    selects.family.disabled = kind === 'simulator' || kind === 'rendering' || kind === 'integration';
+    selects.physics.disabled = kind === 'model' || kind === 'integration';
+    if (selects.family.disabled) selects.family.value = 'all';
+    if (selects.physics.disabled) selects.physics.value = 'all';
+    if (kind !== 'all' && selects.role.value !== 'all' && !projects.some(project => project.kind === kind && project.role === selects.role.value)) selects.role.value = 'all';
+    if ((kind === 'simulator' || kind === 'rendering') && selects.workflow.value !== 'execution') selects.workflow.value = 'all';
+    if (kind === 'model' && selects.workflow.value === 'feedback') selects.workflow.value = 'all';
+    if (kind === 'integration' && selects.workflow.value === 'fine_tuning') selects.workflow.value = 'all';
+  }
+  function setFilter(input) {
+    kind = buttons.some(button => button.dataset.catalogKind === input.kind) ? input.kind : 'all';
+    query.value = typeof input.query === 'string' ? input.query : '';
+    Object.entries(selects).forEach(([key,select]) => {
+      select.value = [...select.options].some(option => option.value === input[key]) ? input[key] : 'all';
+    });
+    syncAvailableFields();
+  }
   function updateCatalog() {
     const filter = readFilter();
     const selected = api.selectProjects(projects, filter);
@@ -55,38 +76,58 @@ if (projectData && globalThis.PhysicalAICatalog) {
     } else count.textContent = selected.length + ' of ' + projects.length + ' entries';
     empty.hidden = selected.length !== 0;
     reset.disabled = all;
+    const preset = Object.prototype.hasOwnProperty.call(presets, view) ? presets[view] : null;
+    const matchesPreset = preset && Object.entries(api.defaults).every(([key,fallback]) => filter[key] === (preset.filters[key] ?? fallback));
+    if (!matchesPreset) view = '';
+    context.hidden = !matchesPreset;
+    context.textContent = matchesPreset ? preset.label + ': ' + preset.description : '';
   }
+  function writeLocation(mode = 'replace', hash) {
+    const url = new URL(window.location.href);
+    Object.entries(readFilter()).forEach(([key,value]) => {
+      const name = key === 'query' ? 'q' : key;
+      if (value === api.defaults[key] || (key === 'query' && !value.trim())) url.searchParams.delete(name);
+      else url.searchParams.set(name,value);
+    });
+    if (view) url.searchParams.set('view',view); else url.searchParams.delete('view');
+    if (hash) url.hash = hash;
+    history[mode + 'State'](null,'',url);
+  }
+  function readLocation() {
+    const params = new URLSearchParams(window.location.search);
+    const filter = Object.fromEntries(Object.keys(api.defaults).map(key => [key,params.get(key === 'query' ? 'q' : key)]));
+    setFilter(filter); view = params.get('view') || ''; updateCatalog();
+  }
+  function manualChange() {view = ''; syncAvailableFields(); updateCatalog(); writeLocation();}
   buttons.forEach(button => button.addEventListener('click', () => {
-    kind = button.dataset.catalogKind;
-    const isModel = kind === 'model';
-    const isEngine = kind === 'simulator' || kind === 'rendering';
-    selects.family.disabled = isEngine || kind === 'integration';
-    selects.physics.disabled = isModel || kind === 'integration';
-    if (selects.family.disabled) selects.family.value = 'all';
-    if (selects.physics.disabled) selects.physics.value = 'all';
-    if (isEngine && selects.workflow.value !== 'all') selects.workflow.value = 'all';
-    if (isModel && selects.workflow.value === 'feedback') selects.workflow.value = 'all';
-    if (kind === 'integration' && selects.workflow.value === 'fine_tuning') selects.workflow.value = 'all';
-    updateCatalog();
+    kind = button.dataset.catalogKind; syncAvailableFields(); manualChange();
   }));
-  Object.values(selects).forEach(input => input.addEventListener('change',updateCatalog));
-  query.addEventListener('input',updateCatalog);
+  Object.values(selects).forEach(input => input.addEventListener('change',manualChange));
+  query.addEventListener('input',manualChange);
   document.querySelectorAll('.project-tag').forEach(button => button.addEventListener('click', () => {
-    selects[button.dataset.facet].value = button.dataset.value; updateCatalog();
+    selects[button.dataset.facet].value = button.dataset.value; manualChange();
   }));
-  reset.addEventListener('click', () => {
-    kind = 'all'; query.value = '';
-    Object.values(selects).forEach(input => {input.value = 'all'; input.disabled = false;});
-    updateCatalog();
-  });
-  controls.hidden = false; updateCatalog();
+  reset.addEventListener('click', () => {setFilter(api.defaults); manualChange();});
+  document.querySelectorAll('a[data-workflow-node]').forEach(link => link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const key = link.dataset.workflowNode;
+    const preset = Object.prototype.hasOwnProperty.call(presets,key) ? presets[key] : null;
+    if (!preset) return;
+    event.preventDefault();
+    setFilter({...api.defaults,...preset.filters}); view = key; updateCatalog(); writeLocation('push','evidence');
+    document.getElementById('evidence-title').focus({preventScroll:true});
+    document.getElementById('evidence').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'start'});
+  }));
+  window.addEventListener('popstate',readLocation);
+  controls.hidden = false; readLocation(); writeLocation();
 }
 if ('IntersectionObserver' in window) {
   const links = [...document.querySelectorAll('.contents a')];
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const observer = new IntersectionObserver(() => {
+    const visible = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .3).at(-1);
     if (!visible) return;
-    links.forEach(link => {if (link.hash === '#' + visible.target.id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');});
+    links.forEach(link => {if (link.hash === '#' + visible.id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');});
   }, {rootMargin: '-5% 0px -68% 0px', threshold: 0});
-  document.querySelectorAll('main > section[id]').forEach(section => observer.observe(section));
+  sections.forEach(section => observer.observe(section));
 }

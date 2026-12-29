@@ -7,7 +7,10 @@ LABELS={
  'family':{'vla':'VLA','reasoning_vla':'Reasoning VLA','flow_matching_policy':'Flow matching','generalist_policy':'Generalist policy','world_action_model':'World action model','diffusion_planner':'Diffusion planner','world_model':'World model','video_world_model':'Video world model','latent_world_model':'Latent world model'},
  'physics':{'rigid_body':'Rigid body','fluid':'Fluid','particles':'Particles','granular':'Granular','sph':'SPH','mpm':'MPM','dem':'DEM','cfd':'CFD','gaussian_rasterization':'Gaussian rendering'},
  'workflow':{'fine_tuning':'Fine-tuning','feedback':'Feedback'}}
+LABELS['workflow']['execution']='Execution'
 ROLE={'policy':'Policy model','world_model':'World model','physics_engine':'Physics simulator','renderer':'Rendering library','feedback_example':'Feedback example'}
+LABELS['role']=ROLE
+
 def source_url(repo,path=''):return 'https://github.com/jackhan-amd/'+repo+('/blob/main/'+path if path else '')
 def extend_catalog(root,repos,public):
  projects=[];manifest_path=root/'assets/images/manifest.json';manifest=json.loads(manifest_path.read_text())
@@ -79,6 +82,6 @@ def render_rows(projects):
 def render_filters():
  kinds='<button type="button" data-catalog-kind="all" aria-pressed="true">All projects</button>'+''.join('<button type="button" data-catalog-kind="'+key+'" aria-pressed="false">'+label+'</button>' for key,label in LABELS['kind'].items())
  fields='<label class="catalog-search">Search projects<input type="search" id="catalog-query" placeholder="Name, VLA, fluid, Humanoid..." autocomplete="off"></label>'
- for key,title in [('domain','Domain'),('family','Model family'),('physics','Physics / method'),('workflow','Workflow')]:
-  fields+='<label>'+title+'<select id="catalog-'+key+'"><option value="all">All '+({'domain':'domains','family':'model families','physics':'physics tags','workflow':'workflows'}[key])+'</option>'+''.join('<option value="'+value+'">'+html.escape(label)+'</option>' for value,label in LABELS[key].items())+'</select></label>'
- return '<div class="catalog-controls" hidden><div class="filters catalog-kinds" aria-label="Filter project type">'+kinds+'</div><div class="catalog-fields">'+fields+'</div><div class="catalog-filter-footer"><p class="catalog-count" aria-live="polite"></p><button type="button" class="catalog-reset">Reset filters</button></div></div>'
+ for key,title in [('role','Role'),('domain','Domain'),('family','Model family'),('physics','Physics / method'),('workflow','Workflow')]:
+  fields+='<label>'+title+'<select id="catalog-'+key+'"><option value="all">All '+({'role':'roles','domain':'domains','family':'model families','physics':'physics tags','workflow':'workflows'}[key])+'</option>'+''.join('<option value="'+value+'">'+html.escape(label)+'</option>' for value,label in LABELS[key].items())+'</select></label>'
+ return '<p id="catalog-context" class="catalog-context" hidden></p><div class="catalog-controls" hidden><div class="filters catalog-kinds" aria-label="Filter project type">'+kinds+'</div><div class="catalog-fields">'+fields+'</div><div class="catalog-filter-footer"><p class="catalog-count" aria-live="polite"></p><button type="button" class="catalog-reset">Reset filters</button></div></div>'

@@ -34,3 +34,9 @@ labeled arrows and separate wide/narrow SVG layouts. Articles keep a
 70-character prose measure while the diagram can use the full content column.
 Project-role links retain native repository organization. Research references
 remain distinct from reviewed execution coverage.
+
+Workflow blocks are native SVG links with full-block hit areas, hover treatment
+and visible keyboard focus. Their layout stays fixed. A selection leads to the
+catalog with explicit filters and a short scope explanation. Modified clicks
+retain normal link behavior. Filter changes update the URL without moving the
+reader away from the catalog; browser history restores a diagram selection.
