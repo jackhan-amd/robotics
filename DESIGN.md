@@ -37,6 +37,13 @@ remain distinct from reviewed execution coverage.
 
 Workflow blocks are native SVG links with full-block hit areas, hover treatment
 and visible keyboard focus. Their layout stays fixed. A selection leads to the
-catalog with explicit filters and a short scope explanation. Modified clicks
+catalog with explicit filters and a short scope explanation, or to an article
+section for roles without separate validation coverage. Modified clicks
 retain normal link behavior. Filter changes update the URL without moving the
 reader away from the catalog; browser history restores a diagram selection.
+
+Catalog badges encode role and facet with labeled, muted colors. Policies use
+blue, world models plum, physics ochre, fluids teal and feedback green. Domain
+tags use neutral slate. Workflow tags stay distinct from model family tags.
+Selected filters are repeated above the controls; execution and fine-tuning
+selections highlight their respective result column. Color supplements labels.

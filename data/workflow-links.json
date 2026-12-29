@@ -1,16 +1,13 @@
 {
   "data": {
     "label": "Task and data",
-    "description": "Model adaptation recipes document the task data and robot contract. Dataset-only validation is not listed separately.",
-    "filters": {
-      "kind": "model",
-      "role": "policy",
-      "workflow": "fine_tuning"
-    }
+    "description": "Read how task definitions, observations, actions and example data connect. Dataset validation is not a separate catalog entry.",
+    "filters": {},
+    "href": "notes/physical-ai-workflow.html#task-data"
   },
   "adapt": {
     "label": "Adapt a policy",
-    "description": "Policies with reviewed fine-tuning paths. Open a project for its data and adaptation settings.",
+    "description": "Fine-tuning checks for released policies. These same models also have execution checks; the Fine-tuning column is highlighted here.",
     "filters": {
       "kind": "model",
       "role": "policy",
@@ -27,16 +24,13 @@
   },
   "plan": {
     "label": "Plan the task",
-    "description": "Related reasoning policies are shown here. These checks do not validate a standalone planning agent.",
-    "filters": {
-      "kind": "model",
-      "role": "policy",
-      "family": "reasoning_vla"
-    }
+    "description": "Read the agent and planning scope. Standalone planning agents have not been validated in this series.",
+    "filters": {},
+    "href": "notes/physical-ai-workflow.html#agents"
   },
   "act": {
     "label": "Execute a policy",
-    "description": "Reviewed robot and driving policy execution paths.",
+    "description": "Robot and driving policy execution checks. These same models also have fine-tuning checks; the Execution column is highlighted here.",
     "filters": {
       "kind": "model",
       "role": "policy",
@@ -48,7 +42,8 @@
     "description": "Physics simulator examples. Rendering-only projects are outside this selection.",
     "filters": {
       "kind": "simulator",
-      "workflow": "execution"
+      "workflow": "execution",
+      "role": "physics_engine"
     }
   },
   "evaluate": {
@@ -61,7 +56,7 @@
   },
   "prepare": {
     "label": "Prepare policy and task",
-    "description": "Policy adaptation recipes cover the preparation shown in this combined mobile block.",
+    "description": "Fine-tuning checks for policy preparation. This mobile block combines task preparation and adaptation; the same models also appear under execution.",
     "filters": {
       "kind": "model",
       "role": "policy",

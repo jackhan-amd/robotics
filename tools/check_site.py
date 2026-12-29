@@ -27,6 +27,7 @@ def main():
   if not u.path and u.fragment and u.fragment not in page.ids:errors.append('Missing anchor: '+u.fragment)
 
  if len(page.stages)!=4:errors.append('Missing workflow stage')
+ if '<link rel="canonical" href="https://jackhan-amd.github.io/robotics/">' not in (ROOT/'index.html').read_text(encoding='utf-8'):errors.append('Missing canonical homepage URL')
  for img in page.images:
   if not img.get('alt') or not img.get('width') or not img.get('height'):errors.append('Missing image accessibility/size attributes')
  for name,record in json.loads((ROOT/'assets/images/manifest.json').read_text()).items():
@@ -66,7 +67,9 @@ def main():
    key=a['data-workflow-node'];seen_nodes.add(key)
    if key not in presets:errors.append('Unknown workflow node: '+key);continue
    u=urlsplit(a['href']);expected_query={k:[v] for k,v in {**presets[key]['filters'],'view':key}.items()}
-   if parse_qs(u.query)!=expected_query or u.fragment!='evidence':errors.append('Incorrect workflow destination: '+key)
+   if 'href' in presets[key]:
+    if not a['href'].endswith(presets[key]['href']):errors.append('Incorrect workflow explanation: '+key)
+   elif parse_qs(u.query)!=expected_query or u.fragment!='evidence':errors.append('Incorrect workflow destination: '+key)
    if not a.get('aria-label') or a.get('tabindex')!='0':errors.append('Inaccessible workflow link: '+key)
   for link in item.links:
    u=urlsplit(link)

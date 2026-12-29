@@ -66,9 +66,16 @@ def extend_catalog(root,repos,public):
 def render_rows(projects):
  e=html.escape;rows=[]
  for project in projects:
-  tag_buttons=''.join('<button type="button" class="project-tag" data-facet="'+group+'" data-value="'+tag+'">'+e(LABELS[group][tag])+'</button>' for group,values in [('family',project['families'] if project['kind']=='model' else []),('physics',project['physics'])] for tag in values)
-  domains=', '.join(LABELS['domain'][d] for d in project['domains'])
-  category='<strong class="project-role">'+e(project['role_label'])+'</strong><span class="project-domain">'+e(domains)+'</span><div class="project-tags">'+tag_buttons+'</div>'
+  def badge(group,value):
+   tone=group
+   if group=='family':tone='world' if project['role']=='world_model' else 'policy'
+   if group=='physics':tone='fluid' if value in ['fluid','sph','cfd'] else 'physics'
+   return '<button type="button" class="project-tag" data-tone="'+tone+'" data-facet="'+group+'" data-value="'+value+'">'+e(LABELS[group][value])+'</button>'
+  domains=''.join(badge('domain',d) for d in project['domains'])
+  methods=''.join(badge(group,tag) for group,values in [('family',project['families'] if project['kind']=='model' else []),('physics',project['physics'])] for tag in values)
+  workflows=''.join(badge('workflow',w) for w in project['workflows'])
+  role_tone={'policy':'policy','world_model':'world','physics_engine':'physics','renderer':'render','feedback_example':'feedback'}[project['role']]
+  category='<strong class="project-role catalog-badge" data-tone="'+role_tone+'">'+e(project['role_label'])+'</strong><div class="project-tags tag-domains">'+domains+'</div><div class="project-tags">'+methods+'</div><div class="project-tags tag-workflows">'+workflows+'</div>'
   execution='<span class="result-mark" aria-label="Verified">O</span>' if project['execution'] else '<span class="result-mark" aria-label="Not verified">X</span>'
   ft='<span class="not-applicable" aria-label="Not applicable">n/a</span>' if project['finetuning'] is None else '<span class="result-mark" aria-label="'+('Verified' if project['finetuning'] else 'Not verified')+'">'+('O' if project['finetuning'] else 'X')+'</span>'
   runtime='<span class="target-name">MI300X (gfx942)</span><span class="project-runtime">ROCm '+e(project['rocm'])+'</span>' if not project['rocm'].startswith('See ') else '<span class="target-name">MI300X (gfx942)</span><a class="project-runtime" href="'+project['recipe']+'">'+e(project['rocm'])+'</a>'
@@ -84,4 +91,4 @@ def render_filters():
  fields='<label class="catalog-search">Search projects<input type="search" id="catalog-query" placeholder="Name, VLA, fluid, Humanoid..." autocomplete="off"></label>'
  for key,title in [('role','Role'),('domain','Domain'),('family','Model family'),('physics','Physics / method'),('workflow','Workflow')]:
   fields+='<label>'+title+'<select id="catalog-'+key+'"><option value="all">All '+({'role':'roles','domain':'domains','family':'model families','physics':'physics tags','workflow':'workflows'}[key])+'</option>'+''.join('<option value="'+value+'">'+html.escape(label)+'</option>' for value,label in LABELS[key].items())+'</select></label>'
- return '<p id="catalog-context" class="catalog-context" hidden></p><div class="catalog-controls" hidden><div class="filters catalog-kinds" aria-label="Filter project type">'+kinds+'</div><div class="catalog-fields">'+fields+'</div><div class="catalog-filter-footer"><p class="catalog-count" aria-live="polite"></p><button type="button" class="catalog-reset">Reset filters</button></div></div>'
+ return '<p id="catalog-context" class="catalog-context" hidden></p><div id="catalog-selection" class="catalog-selection" aria-label="Selected filters" hidden></div><div class="catalog-controls" hidden><div class="filters catalog-kinds" aria-label="Filter project type">'+kinds+'</div><div class="catalog-fields">'+fields+'</div><div class="catalog-filter-footer"><p class="catalog-count" aria-live="polite"></p><button type="button" class="catalog-reset">Reset filters</button></div></div>'

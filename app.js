@@ -39,6 +39,7 @@ if (projectData && globalThis.PhysicalAICatalog) {
   const query = document.getElementById('catalog-query');
   const count = document.querySelector('.catalog-count');
   const context = document.getElementById('catalog-context');
+  const selection = document.getElementById('catalog-selection');
   const reset = document.querySelector('.catalog-reset');
   const empty = document.querySelector('.catalog-empty');
   let kind = 'all';
@@ -74,6 +75,17 @@ if (projectData && globalThis.PhysicalAICatalog) {
       const totals = Object.fromEntries(['model','simulator','rendering','integration'].map(key => [key,projects.filter(project => project.kind === key).length]));
       count.textContent = projects.length + ' entries: ' + totals.model + ' models, ' + totals.simulator + ' simulators, ' + totals.rendering + ' renderer, ' + totals.integration + ' feedback examples';
     } else count.textContent = selected.length + ' of ' + projects.length + ' entries';
+    selection.replaceChildren();
+    const labels = {role:'Role',domain:'Domain',family:'Family',physics:'Method',workflow:'Workflow'};
+    const addSelection = (label, value, tone) => {
+      const chip = document.createElement('span'); chip.className = 'catalog-badge'; chip.dataset.tone = tone;
+      chip.textContent = label + ': ' + value; selection.append(chip);
+    };
+    if (kind !== 'all') addSelection('Type', buttons.find(button => button.dataset.catalogKind === kind).textContent, ({simulator:'physics',integration:'feedback',rendering:'render',model:'domain'}[kind]));
+    Object.entries(selects).forEach(([key,input]) => {if (input.value !== 'all') addSelection(labels[key], input.selectedOptions[0].textContent, key === 'role' ? ({policy:'policy',world_model:'world',physics_engine:'physics',renderer:'render',feedback_example:'feedback'}[input.value]) : key);});
+    if (query.value.trim()) addSelection('Search', query.value.trim(), 'domain');
+    selection.hidden = !selection.children.length;
+    document.querySelector('.project-table').dataset.workflowFocus = filter.workflow;
     empty.hidden = selected.length !== 0;
     reset.disabled = all;
     const preset = Object.prototype.hasOwnProperty.call(presets, view) ? presets[view] : null;
@@ -112,7 +124,7 @@ if (projectData && globalThis.PhysicalAICatalog) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const key = link.dataset.workflowNode;
     const preset = Object.prototype.hasOwnProperty.call(presets,key) ? presets[key] : null;
-    if (!preset) return;
+    if (!preset || preset.href) return;
     event.preventDefault();
     setFilter({...api.defaults,...preset.filters}); view = key; updateCatalog(); writeLocation('push','evidence');
     document.getElementById('evidence-title').focus({preventScroll:true});

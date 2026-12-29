@@ -55,11 +55,13 @@ repositories or expand their validation claims.
 
 ## Diagram navigation
 
-Diagram blocks link to combinations of catalog filters. The mapping lives in
+Diagram blocks link to catalog filter combinations or workflow explanations. The mapping lives in
 `data/workflow-links.json`; `Role` distinguishes policies from world models.
 Filters are reflected in the URL, including on reload and browser history
 navigation. Article diagrams use ordinary links to the same filtered catalog.
-The planning block shows related reasoning policies with an explicit scope note;
-it does not claim a reviewed standalone agent.
+Task/data and planning blocks open the corresponding article sections. Planning
+is not mapped to reasoning driving policies: a standalone planning agent has not
+been validated. Preparation and execution can contain the same policies; their
+workflow tags and highlighted result columns distinguish the reviewed paths.
 
 The homepage links to official AMD Instinct product information, the ROCm software overview and ROCm documentation under **AMD platform resources**.
