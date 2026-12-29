@@ -71,5 +71,5 @@ each listed section. `toc.js` controls disclosure and current-location tracking
 on the homepage and reading notes. Mark changing headings with `data-toc-skip`.
 
 AMD platform resources separate data center compute from on-robot and edge
-development. Kria AI and Ryzers are external references, not reviewed project
-entries. The workflow deployment branch links to that resource group.
+development. The workflow deployment branch links to Kria AI and Ryzers in
+the on-robot resource group.

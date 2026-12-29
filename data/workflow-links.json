@@ -65,7 +65,7 @@
   },
   "deploy": {
     "label": "Deploy on a robot",
-    "description": "Explore Kria AI and Ryzers as external platform references. These platforms have not been tested in this project.",
+    "description": "Explore Kria AI robot compute and Ryzers development containers.",
     "filters": {},
     "href": "index.html#platform-edge"
   }
