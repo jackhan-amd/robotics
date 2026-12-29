@@ -53,3 +53,7 @@ separate disclosure button preserves direct section navigation. Reading a
 subsection opens its parent and marks one current link. On phones, the same
 controls use two columns above the content. All links remain visible without
 JavaScript. Dynamic selector headings are excluded from the generated outline.
+
+A deployment branch extends the workflow after evaluation. Its linked platform
+resources are explicitly outside the reviewed catalog. Resource groups use
+second-level contents links for data center and on-robot development.
