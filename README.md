@@ -65,3 +65,7 @@ been validated. Preparation and execution can contain the same policies; their
 workflow tags and highlighted result columns distinguish the reviewed paths.
 
 The homepage links to official AMD Instinct product information, the ROCm software overview and ROCm documentation under **AMD platform resources**.
+
+The build derives second-level contents links from static h3 headings within
+each listed section. `toc.js` controls disclosure and current-location tracking
+on the homepage and reading notes. Mark changing headings with `data-toc-skip`.

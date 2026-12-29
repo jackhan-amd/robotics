@@ -133,13 +133,3 @@ if (projectData && globalThis.PhysicalAICatalog) {
   window.addEventListener('popstate',readLocation);
   controls.hidden = false; readLocation(); writeLocation();
 }
-if ('IntersectionObserver' in window) {
-  const links = [...document.querySelectorAll('.contents a')];
-  const sections = [...document.querySelectorAll('main > section[id]')];
-  const observer = new IntersectionObserver(() => {
-    const visible = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .3).at(-1);
-    if (!visible) return;
-    links.forEach(link => {if (link.hash === '#' + visible.id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');});
-  }, {rootMargin: '-5% 0px -68% 0px', threshold: 0});
-  sections.forEach(section => observer.observe(section));
-}

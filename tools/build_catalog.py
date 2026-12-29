@@ -1,5 +1,5 @@
 """Build capability coverage and the source-classified project catalog."""
-import argparse,hashlib,json,re
+import argparse,hashlib,json,re,html
 from pathlib import Path
 from project_catalog import extend_catalog,render_rows,render_filters
 ROOT=Path(__file__).resolve().parents[1]
@@ -10,6 +10,36 @@ def rocm(case):
  sw=case.get('software',{});value=sw.get('rocm_version')
  if value:return value
  match=re.search(r'rocm([0-9.]+)',sw.get('torch',''));return match[1] if match else 'See environment lock'
+def render_toc(page):
+ nav=re.search(r'<nav class="contents"[^>]*>(.*?)</nav>',page,re.S)
+ if not nav:return page
+ title=re.search(r'<p>.*?</p>',nav[1],re.S).group()
+ items=[]
+ for target,label in re.findall(r'<a href="([^"]+)">(.*?)</a>',nav[1],re.S):
+  children=[]
+  if target.startswith('#'):
+   key=target[1:]
+   section=re.search(r'(<section\b[^>]*\bid="'+re.escape(key)+r'"[^>]*>)(.*?)(</section>)',page,re.S)
+   if section:
+    def heading(match):
+     attrs,text=match.groups()
+     if 'data-toc-skip' in attrs:return match[0]
+     plain=html.unescape(re.sub('<[^>]+>','',text)).strip()
+     existing=re.search(r'\bid="([^"]+)"',attrs)
+     anchor=existing[1] if existing else key+'-'+re.sub(r'[^a-z0-9]+','-',plain.lower()).strip('-')
+     children.append('<li><a href="#'+anchor+'">'+html.escape(plain)+'</a></li>')
+     return '<h3'+attrs+('' if existing else ' id="'+anchor+'"')+'>'+text+'</h3>'
+    body=re.sub(r'<h3([^>]*)>(.*?)</h3>',heading,section[2],flags=re.S)
+    page=page[:section.start(2)]+body+page[section.end(2):]
+  link='<a href="'+target+'">'+label+'</a>'
+  if children:
+   child_id='toc-'+target[1:]
+   toggle='<button class="toc-toggle" type="button" aria-expanded="true" aria-controls="'+child_id+'" aria-label="Hide subsections: '+html.escape(html.unescape(re.sub('<[^>]+>','',label)),quote=True)+'" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>'
+   items.append('<li class="toc-group"><div class="toc-line">'+link+toggle+'</div><ul id="'+child_id+'" class="toc-children">'+''.join(children)+'</ul></li>')
+  else:items.append('<li>'+link+'</li>')
+ content=title+'<ul class="toc-list">'+''.join(items)+'</ul>'
+ return re.sub(r'(<nav class="contents"[^>]*>).*?(</nav>)',lambda m:m[1]+content+m[2],page,count=1,flags=re.S)
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('--workspace-root',type=Path,default=ROOT.parent);a=p.parse_args()
  repos={name:next((p for p in [a.workspace_root/name,a.workspace_root/name.replace('physical-ai-','robotics-',1)] if p.is_dir()),a.workspace_root/name) for name in NAMES}
@@ -40,6 +70,7 @@ def main():
  template=re.sub(r'(data-workflow-node="[^"]+" href=")https://jackhan-amd.github.io/robotics/',lambda m:m[1],template)
  template=template.replace('href="?','href="index.html?')
  assert '{{' not in template
+ template=render_toc(template)
  (ROOT/'index.html').write_text(template,encoding='utf-8',newline='\n')
  for source in (ROOT/'templates/notes').glob('*.html'):
   output=source.read_text(encoding='utf-8')
@@ -47,6 +78,7 @@ def main():
   output=re.sub(r'(data-workflow-node="[^"]+" href=")https://jackhan-amd.github.io/robotics/',lambda m:m[1]+'../',output)
   output=output.replace('href="../?','href="../index.html?')
   assert '{{' not in output
+  output=render_toc(output)
   target=ROOT/'notes'/source.name;target.parent.mkdir(exist_ok=True)
   target.write_text(output,encoding='utf-8',newline='\n')
  print('BUILT:',len(public['projects']),'source-classified entries; no performance figures or commit revisions.')

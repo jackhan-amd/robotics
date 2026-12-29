@@ -47,3 +47,9 @@ blue, world models plum, physics ochre, fluids teal and feedback green. Domain
 tags use neutral slate. Workflow tags stay distinct from model family tags.
 Selected filters are repeated above the controls; execution and fine-tuning
 selections highlight their respective result column. Color supplements labels.
+
+The contents list has two levels: section links and collapsible h3 links. A
+separate disclosure button preserves direct section navigation. Reading a
+subsection opens its parent and marks one current link. On phones, the same
+controls use two columns above the content. All links remain visible without
+JavaScript. Dynamic selector headings are excluded from the generated outline.
