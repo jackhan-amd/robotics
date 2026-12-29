@@ -24,7 +24,7 @@
   },
   "plan": {
     "label": "Plan the task",
-    "description": "Read the agent and planning scope. Standalone planning agents have not been validated in this series.",
+    "description": "Learn how agents organize subtasks and tool calls, with RAI and EmbodiedBench examples.",
     "filters": {},
     "href": "notes/physical-ai-workflow.html#agents"
   },

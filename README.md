@@ -73,3 +73,7 @@ on the homepage and reading notes. Mark changing headings with `data-toc-skip`.
 AMD platform resources separate data center compute from on-robot and edge
 development. The workflow deployment branch links to Kria AI and Ryzers in
 the on-robot resource group.
+
+The workflow note introduces RAI and EmbodiedBench under the planning role.
+It separates CPU orchestration from GPU model execution and keeps hands-on
+agent integrations outside the current GPU validation catalog.
