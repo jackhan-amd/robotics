@@ -56,3 +56,7 @@ JavaScript. Dynamic selector headings are excluded from the generated outline.
 
 A deployment branch extends the workflow after evaluation. Resource groups use
 second-level contents links for data center and on-robot development.
+
+Actuator libraries appear under Components, separate from physics engines.
+BAM links to its reviewed recipe and a dedicated article about its role in
+the control loop, source tracks and upstream test contribution.

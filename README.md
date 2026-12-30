@@ -77,3 +77,7 @@ the on-robot resource group.
 The workflow note introduces RAI and EmbodiedBench under the planning role.
 It separates CPU orchestration from GPU model execution and keeps hands-on
 agent integrations outside the current GPU validation catalog.
+
+The BAM actuator note connects independent GPU checks, Microduck integration
+and merged upstream test coverage. The catalog reads BAM from the reviewed
+component record separately from the physics-engine registry.

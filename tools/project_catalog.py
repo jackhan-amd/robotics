@@ -2,13 +2,13 @@
 from pathlib import Path
 import json,hashlib,shutil,struct,html
 LABELS={
- 'kind':{'model':'Models','simulator':'Simulators','rendering':'Rendering','integration':'Feedback examples'},
+ 'kind':{'model':'Models','simulator':'Simulators','rendering':'Rendering','integration':'Feedback examples','component':'Components'},
  'domain':{'robotics':'Robotics','driving':'Driving','physics':'General physics','rendering':'Scene rendering'},
  'family':{'vla':'VLA','reasoning_vla':'Reasoning VLA','flow_matching_policy':'Flow matching','generalist_policy':'Generalist policy','world_action_model':'World action model','diffusion_planner':'Diffusion planner','world_model':'World model','video_world_model':'Video world model','latent_world_model':'Latent world model'},
- 'physics':{'rigid_body':'Rigid body','fluid':'Fluid','particles':'Particles','granular':'Granular','sph':'SPH','mpm':'MPM','dem':'DEM','cfd':'CFD','gaussian_rasterization':'Gaussian rendering'},
+ 'physics':{'rigid_body':'Rigid body','fluid':'Fluid','particles':'Particles','granular':'Granular','sph':'SPH','mpm':'MPM','dem':'DEM','cfd':'CFD','gaussian_rasterization':'Gaussian rendering','actuator':'Actuator dynamics','friction':'Friction'},
  'workflow':{'fine_tuning':'Fine-tuning','feedback':'Feedback'}}
 LABELS['workflow']['execution']='Execution'
-ROLE={'policy':'Policy model','world_model':'World model','physics_engine':'Physics simulator','renderer':'Rendering library','feedback_example':'Feedback example'}
+ROLE={'policy':'Policy model','world_model':'World model','physics_engine':'Physics simulator','renderer':'Rendering library','feedback_example':'Feedback example','actuator_model':'Actuator model'}
 LABELS['role']=ROLE
 
 def source_url(repo,path=''):return 'https://github.com/jackhan-amd/'+repo+('/blob/main/'+path if path else '')
@@ -38,6 +38,16 @@ def extend_catalog(root,repos,public):
   record={'id':'simulator:'+key,'name':engine['title'],'recipe':source_url(repo,engine['documentation']),'execution':True,'finetuning':None,'rocm':'See engine recipe','description':' '.join(r['example'] for r in accepted),'workflows':['execution'],**tags(repo,key)}
   if key in sim_images:record['preview']=image(repo,*sim_images[key])
   projects.append(record)
+ # BAM is reviewed independently of the physics-engine registry.
+ bam=json.loads((repos[repo]/'configs/bam-verification.json').read_text())
+ assert hashlib.sha256((repos[repo]/bam['adapter']['path']).read_bytes()).hexdigest()==bam['adapter']['sha256']
+ assert bam['checks']['actuator_control_and_torque']['status']=='PASS'
+ suite=bam['checks']['upstream_actuator_suite']
+ assert suite['status']=='PASS' and suite['gpu_parity_cases']>0
+ assert hashlib.sha256((repos[repo]/suite['patch']).read_bytes()).hexdigest()==suite['patch_sha256']
+ assert bam['checks']['pendulum_gpu_dynamics']['status']=='BOUNDED_GPU_SMOKE_PASS'
+ public['components']=[{'id':'bam','name':'BAM','execution':True,'rocm':bam['software']['rocm_sdk'],'target_gpu':bam['device_family'],'recipe':source_url(repo,'recipes/bam/README.md'),'verification':source_url(repo,'configs/bam-verification.json')}]
+ projects.append({**public['components'][0],'id':'component:bam','kind':'component','role':'actuator_model','domains':['robotics'],'families':[],'physics':['actuator','friction'],'workflows':['execution'],'finetuning':None,'description':'GPU actuator parity and supplied pendulum; declared compatibility patches for the Microduck stack.'})
  repo='physical-ai-worldmodels'
  wmimages={'vista':('vista-frame-12.png','vista.png','Generated driving frame'),'cosmos':('cosmos-frame-12.png','cosmos-frame-12.png','One-step multiview smoke output'),'mile':('mile-bev-00.png','mile-bev-00.png','Decoded BEV prediction')}
  for wm in public['world_models']:
@@ -58,7 +68,7 @@ def extend_catalog(root,repos,public):
   projects.append({'id':'feedback:'+key,'name':{'mile-rssm':'MILE actor + RSSM','openvla-libero':'OpenVLA + LIBERO','pi05-libero':'pi0.5 + LIBERO'}[key],'recipe':entry['recipe'],'execution':entry['execution'],'finetuning':None,'rocm':'See integration recipe','description':caption,'workflows':['execution','feedback'],'preview':image(repo,'assets/'+filename,'feedback-'+key+'.png',caption),**tags(repo,key)})
  assert len(projects)==len({p['id'] for p in projects})
  for project in projects:
-  project['role_label']=ROLE[project['role']];project['target_gpu']='MI300X (gfx942)'
+  project['role_label']=ROLE[project['role']];project.setdefault('target_gpu','MI300X (gfx942)')
   project['search']=' '.join([project['name'],project['role_label'],project['description']]+[LABELS[group][value] for group,values in [('domain',project['domains']),('family',project['families']),('physics',project['physics'])] for value in values])
  public['projects']=projects;public['taxonomy']=LABELS
  manifest_path.write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n');return public
@@ -74,15 +84,16 @@ def render_rows(projects):
   domains=''.join(badge('domain',d) for d in project['domains'])
   methods=''.join(badge(group,tag) for group,values in [('family',project['families'] if project['kind']=='model' else []),('physics',project['physics'])] for tag in values)
   workflows=''.join(badge('workflow',w) for w in project['workflows'])
-  role_tone={'policy':'policy','world_model':'world','physics_engine':'physics','renderer':'render','feedback_example':'feedback'}[project['role']]
+  role_tone={'policy':'policy','world_model':'world','physics_engine':'physics','renderer':'render','feedback_example':'feedback','actuator_model':'physics'}[project['role']]
   category='<strong class="project-role catalog-badge" data-tone="'+role_tone+'">'+e(project['role_label'])+'</strong><div class="project-tags tag-domains">'+domains+'</div><div class="project-tags">'+methods+'</div><div class="project-tags tag-workflows">'+workflows+'</div>'
   execution='<span class="result-mark" aria-label="Verified">O</span>' if project['execution'] else '<span class="result-mark" aria-label="Not verified">X</span>'
   ft='<span class="not-applicable" aria-label="Not applicable">n/a</span>' if project['finetuning'] is None else '<span class="result-mark" aria-label="'+('Verified' if project['finetuning'] else 'Not verified')+'">'+('O' if project['finetuning'] else 'X')+'</span>'
-  runtime='<span class="target-name">MI300X (gfx942)</span><span class="project-runtime">ROCm '+e(project['rocm'])+'</span>' if not project['rocm'].startswith('See ') else '<span class="target-name">MI300X (gfx942)</span><a class="project-runtime" href="'+project['recipe']+'">'+e(project['rocm'])+'</a>'
+  target='<span class="target-name">'+e(project['target_gpu'])+'</span>'
+  runtime=target+'<span class="project-runtime">ROCm '+e(project['rocm'])+'</span>' if not project['rocm'].startswith('See ') else target+'<a class="project-runtime" href="'+project['recipe']+'">'+e(project['rocm'])+'</a>'
   preview=''
   if project.get('preview'):
    img=project['preview'];preview=f'<figure class="project-preview"><img src="{e(img["src"])}" alt="{e(img["alt"],quote=True)}" width="{img["width"]}" height="{img["height"]}" loading="lazy" decoding="async"><figcaption>{e(img["caption"])}</figcaption></figure>'
-  desc='<span class="project-note">'+e(project['description'])+'</span>' if project['kind']=='integration' else ''
+  desc='<span class="project-note">'+e(project['description'])+'</span>' if project['kind'] in ['integration','component'] else ''
   rows.append('<tr data-project-id="'+e(project['id'],quote=True)+'"><th scope="row"><a href="'+e(project['recipe'],quote=True)+'">'+e(project['name'])+'</a>'+desc+'</th><td>'+category+'</td><td>'+execution+'</td><td>'+ft+'</td><td>'+runtime+'</td><td>'+preview+'</td></tr>')
  return '\n'.join(rows)
 

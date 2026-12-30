@@ -46,12 +46,12 @@ if (projectData && globalThis.PhysicalAICatalog) {
   let view = '';
   function readFilter() {return {kind, query:query.value, ...Object.fromEntries(Object.entries(selects).map(([key,input]) => [key,input.value]))};}
   function syncAvailableFields() {
-    selects.family.disabled = kind === 'simulator' || kind === 'rendering' || kind === 'integration';
+    selects.family.disabled = kind === 'simulator' || kind === 'rendering' || kind === 'integration' || kind === 'component';
     selects.physics.disabled = kind === 'model' || kind === 'integration';
     if (selects.family.disabled) selects.family.value = 'all';
     if (selects.physics.disabled) selects.physics.value = 'all';
     if (kind !== 'all' && selects.role.value !== 'all' && !projects.some(project => project.kind === kind && project.role === selects.role.value)) selects.role.value = 'all';
-    if ((kind === 'simulator' || kind === 'rendering') && selects.workflow.value !== 'execution') selects.workflow.value = 'all';
+    if ((kind === 'simulator' || kind === 'rendering' || kind === 'component') && selects.workflow.value !== 'execution') selects.workflow.value = 'all';
     if (kind === 'model' && selects.workflow.value === 'feedback') selects.workflow.value = 'all';
     if (kind === 'integration' && selects.workflow.value === 'fine_tuning') selects.workflow.value = 'all';
   }
@@ -72,8 +72,8 @@ if (projectData && globalThis.PhysicalAICatalog) {
     document.querySelectorAll('.project-tag').forEach(button => button.setAttribute('aria-pressed', String(filter[button.dataset.facet] === button.dataset.value)));
     const all = Object.entries(filter).every(([key,value]) => key === 'query' ? !value.trim() : value === 'all');
     if (all) {
-      const totals = Object.fromEntries(['model','simulator','rendering','integration'].map(key => [key,projects.filter(project => project.kind === key).length]));
-      count.textContent = projects.length + ' entries: ' + totals.model + ' models, ' + totals.simulator + ' simulators, ' + totals.rendering + ' renderer, ' + totals.integration + ' feedback examples';
+      const totals = Object.fromEntries(['model','simulator','rendering','integration','component'].map(key => [key,projects.filter(project => project.kind === key).length]));
+      count.textContent = projects.length + ' entries: ' + totals.model + ' models, ' + totals.simulator + ' simulators, ' + totals.rendering + ' renderer, ' + totals.integration + ' feedback examples, ' + totals.component + ' component';
     } else count.textContent = selected.length + ' of ' + projects.length + ' entries';
     selection.replaceChildren();
     const labels = {role:'Role',domain:'Domain',family:'Family',physics:'Method',workflow:'Workflow'};
@@ -81,8 +81,8 @@ if (projectData && globalThis.PhysicalAICatalog) {
       const chip = document.createElement('span'); chip.className = 'catalog-badge'; chip.dataset.tone = tone;
       chip.textContent = label + ': ' + value; selection.append(chip);
     };
-    if (kind !== 'all') addSelection('Type', buttons.find(button => button.dataset.catalogKind === kind).textContent, ({simulator:'physics',integration:'feedback',rendering:'render',model:'domain'}[kind]));
-    Object.entries(selects).forEach(([key,input]) => {if (input.value !== 'all') addSelection(labels[key], input.selectedOptions[0].textContent, key === 'role' ? ({policy:'policy',world_model:'world',physics_engine:'physics',renderer:'render',feedback_example:'feedback'}[input.value]) : key);});
+    if (kind !== 'all') addSelection('Type', buttons.find(button => button.dataset.catalogKind === kind).textContent, ({simulator:'physics',integration:'feedback',rendering:'render',model:'domain',component:'physics'}[kind]));
+    Object.entries(selects).forEach(([key,input]) => {if (input.value !== 'all') addSelection(labels[key], input.selectedOptions[0].textContent, key === 'role' ? ({policy:'policy',world_model:'world',physics_engine:'physics',renderer:'render',feedback_example:'feedback',actuator_model:'physics'}[input.value]) : key);});
     if (query.value.trim()) addSelection('Search', query.value.trim(), 'domain');
     selection.hidden = !selection.children.length;
     document.querySelector('.project-table').dataset.workflowFocus = filter.workflow;

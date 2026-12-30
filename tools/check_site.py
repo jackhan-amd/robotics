@@ -35,7 +35,7 @@ def main():
  coverage=json.loads((ROOT/'data/coverage.json').read_text())
  expected={p['id'] for p in coverage['projects']}
  if len(page.projects)!=len(expected) or set(page.projects)!=expected:errors.append('Unified catalog differs from source inventory')
- if len(expected)!=len(coverage['policies'])+len(coverage['world_models'])+len(coverage['feedback'])+9:errors.append('Missing source catalog entries')
+ if len(expected)!=len(coverage['policies'])+len(coverage['world_models'])+len(coverage['feedback'])+len(coverage.get('components',[]))+9:errors.append('Missing source catalog entries')
  assert len(coverage['repositories'])==4 and len(coverage['simulator_paths'])==12 and len(coverage['world_models'])==3 and len(coverage['feedback'])==3
 
  for path in ROOT.rglob('*'):

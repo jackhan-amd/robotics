@@ -259,6 +259,17 @@
       "recipe": "https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/recipes/robotics/pi05-libero/README.md"
     }
   },
+  "components": [
+    {
+      "id": "bam",
+      "name": "BAM",
+      "execution": true,
+      "rocm": "7.2.1",
+      "target_gpu": "AMD Instinct",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/bam/README.md",
+      "verification": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/configs/bam-verification.json"
+    }
+  ],
   "projects": [
     {
       "id": "simulator:mujoco",
@@ -533,6 +544,32 @@
       "role_label": "Rendering library",
       "target_gpu": "MI300X (gfx942)",
       "search": "GSplat Rendering library Garden fixture, forward rasterization Scene rendering Gaussian rendering"
+    },
+    {
+      "id": "component:bam",
+      "name": "BAM",
+      "execution": true,
+      "rocm": "7.2.1",
+      "target_gpu": "AMD Instinct",
+      "recipe": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/recipes/bam/README.md",
+      "verification": "https://github.com/jackhan-amd/physical-ai-simulators/blob/main/configs/bam-verification.json",
+      "kind": "component",
+      "role": "actuator_model",
+      "domains": [
+        "robotics"
+      ],
+      "families": [],
+      "physics": [
+        "actuator",
+        "friction"
+      ],
+      "workflows": [
+        "execution"
+      ],
+      "finetuning": null,
+      "description": "GPU actuator parity and supplied pendulum; declared compatibility patches for the Microduck stack.",
+      "role_label": "Actuator model",
+      "search": "BAM Actuator model GPU actuator parity and supplied pendulum; declared compatibility patches for the Microduck stack. Robotics Actuator dynamics Friction"
     },
     {
       "id": "world-model:vista",
@@ -1194,7 +1231,8 @@
       "model": "Models",
       "simulator": "Simulators",
       "rendering": "Rendering",
-      "integration": "Feedback examples"
+      "integration": "Feedback examples",
+      "component": "Components"
     },
     "domain": {
       "robotics": "Robotics",
@@ -1222,7 +1260,9 @@
       "mpm": "MPM",
       "dem": "DEM",
       "cfd": "CFD",
-      "gaussian_rasterization": "Gaussian rendering"
+      "gaussian_rasterization": "Gaussian rendering",
+      "actuator": "Actuator dynamics",
+      "friction": "Friction"
     },
     "workflow": {
       "fine_tuning": "Fine-tuning",
@@ -1234,7 +1274,8 @@
       "world_model": "World model",
       "physics_engine": "Physics simulator",
       "renderer": "Rendering library",
-      "feedback_example": "Feedback example"
+      "feedback_example": "Feedback example",
+      "actuator_model": "Actuator model"
     }
   }
 }
