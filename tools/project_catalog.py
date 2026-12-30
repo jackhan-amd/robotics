@@ -6,7 +6,7 @@ LABELS={
  'domain':{'robotics':'Robotics','driving':'Driving','physics':'General physics','rendering':'Scene rendering'},
  'family':{'vla':'VLA','reasoning_vla':'Reasoning VLA','flow_matching_policy':'Flow matching','generalist_policy':'Generalist policy','world_action_model':'World action model','diffusion_planner':'Diffusion planner','world_model':'World model','video_world_model':'Video world model','latent_world_model':'Latent world model'},
  'physics':{'rigid_body':'Rigid body','fluid':'Fluid','particles':'Particles','granular':'Granular','sph':'SPH','mpm':'MPM','dem':'DEM','cfd':'CFD','gaussian_rasterization':'Gaussian rendering','actuator':'Actuator dynamics','friction':'Friction'},
- 'workflow':{'fine_tuning':'Fine-tuning','feedback':'Feedback'}}
+ 'workflow':{'fine_tuning':'Fine-tuning','feedback':'Feedback','interaction':'Physics & actuation'}}
 LABELS['workflow']['execution']='Execution'
 ROLE={'policy':'Policy model','world_model':'World model','physics_engine':'Physics simulator','renderer':'Rendering library','feedback_example':'Feedback example','actuator_model':'Actuator model'}
 LABELS['role']=ROLE
@@ -35,7 +35,7 @@ def extend_catalog(root,repos,public):
  repo='physical-ai-simulators'
  for engine in json.loads((repos[repo]/'recipes/engines.json').read_text())['engines']:
   key=engine['id'];accepted=[r for r in public['simulator_paths'] if r['component'].startswith(engine['title'])];assert accepted,('No reviewed supplied example',key)
-  record={'id':'simulator:'+key,'name':engine['title'],'recipe':source_url(repo,engine['documentation']),'execution':True,'finetuning':None,'rocm':'See engine recipe','description':' '.join(r['example'] for r in accepted),'workflows':['execution'],**tags(repo,key)}
+  record={'id':'simulator:'+key,'name':engine['title'],'recipe':source_url(repo,engine['documentation']),'execution':True,'finetuning':None,'rocm':'See engine recipe','description':' '.join(r['example'] for r in accepted),'workflows':['execution']+(['interaction'] if tags(repo,key)['role']=='physics_engine' else []),**tags(repo,key)}
   if key in sim_images:record['preview']=image(repo,*sim_images[key])
   projects.append(record)
  # BAM is reviewed independently of the physics-engine registry.
@@ -47,7 +47,7 @@ def extend_catalog(root,repos,public):
  assert hashlib.sha256((repos[repo]/suite['patch']).read_bytes()).hexdigest()==suite['patch_sha256']
  assert bam['checks']['pendulum_gpu_dynamics']['status']=='BOUNDED_GPU_SMOKE_PASS'
  public['components']=[{'id':'bam','name':'BAM','execution':True,'rocm':bam['software']['rocm_sdk'],'target_gpu':bam['device_family'],'recipe':source_url(repo,'recipes/bam/README.md'),'verification':source_url(repo,'configs/bam-verification.json')}]
- projects.append({**public['components'][0],'id':'component:bam','kind':'component','role':'actuator_model','domains':['robotics'],'families':[],'physics':['actuator','friction'],'workflows':['execution'],'finetuning':None,'description':'GPU actuator parity and supplied pendulum; declared compatibility patches for the Microduck stack.'})
+ projects.append({**public['components'][0],'id':'component:bam','kind':'component','role':'actuator_model','domains':['robotics'],'families':[],'physics':['actuator','friction'],'workflows':['execution','interaction'],'finetuning':None,'description':'GPU actuator parity and supplied pendulum; declared compatibility patches for the Microduck stack.'})
  repo='physical-ai-worldmodels'
  wmimages={'vista':('vista-frame-12.png','vista.png','Generated driving frame'),'cosmos':('cosmos-frame-12.png','cosmos-frame-12.png','One-step multiview smoke output'),'mile':('mile-bev-00.png','mile-bev-00.png','Decoded BEV prediction')}
  for wm in public['world_models']:

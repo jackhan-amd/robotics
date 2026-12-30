@@ -280,7 +280,8 @@
       "rocm": "See engine recipe",
       "description": "Humanoid Humanoid",
       "workflows": [
-        "execution"
+        "execution",
+        "interaction"
       ],
       "kind": "simulator",
       "role": "physics_engine",
@@ -312,7 +313,8 @@
       "rocm": "See engine recipe",
       "description": "Franka SPH liquid / rigid coupling",
       "workflows": [
-        "execution"
+        "execution",
+        "interaction"
       ],
       "kind": "simulator",
       "role": "physics_engine",
@@ -348,7 +350,8 @@
       "rocm": "See engine recipe",
       "description": "FSI-SPH DamBreak DEM repose",
       "workflows": [
-        "execution"
+        "execution",
+        "interaction"
       ],
       "kind": "simulator",
       "role": "physics_engine",
@@ -376,7 +379,8 @@
       "rocm": "See engine recipe",
       "description": "2D lid-driven cavity",
       "workflows": [
-        "execution"
+        "execution",
+        "interaction"
       ],
       "kind": "simulator",
       "role": "physics_engine",
@@ -408,7 +412,8 @@
       "rocm": "See engine recipe",
       "description": "Taylor\u2013Green vortex, Re=1600",
       "workflows": [
-        "execution"
+        "execution",
+        "interaction"
       ],
       "kind": "simulator",
       "role": "physics_engine",
@@ -433,7 +438,8 @@
       "rocm": "See engine recipe",
       "description": "MixingEnv, forward only",
       "workflows": [
-        "execution"
+        "execution",
+        "interaction"
       ],
       "kind": "simulator",
       "role": "physics_engine",
@@ -466,7 +472,8 @@
       "rocm": "See engine recipe",
       "description": "LIBERO spatial task 0",
       "workflows": [
-        "execution"
+        "execution",
+        "interaction"
       ],
       "kind": "simulator",
       "role": "physics_engine",
@@ -497,7 +504,8 @@
       "rocm": "See engine recipe",
       "description": "MPM88 liquid",
       "workflows": [
-        "execution"
+        "execution",
+        "interaction"
       ],
       "kind": "simulator",
       "role": "physics_engine",
@@ -564,7 +572,8 @@
         "friction"
       ],
       "workflows": [
-        "execution"
+        "execution",
+        "interaction"
       ],
       "finetuning": null,
       "description": "GPU actuator parity and supplied pendulum; declared compatibility patches for the Microduck stack.",
@@ -1267,6 +1276,7 @@
     "workflow": {
       "fine_tuning": "Fine-tuning",
       "feedback": "Feedback",
+      "interaction": "Physics & actuation",
       "execution": "Execution"
     },
     "role": {

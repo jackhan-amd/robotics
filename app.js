@@ -51,9 +51,7 @@ if (projectData && globalThis.PhysicalAICatalog) {
     if (selects.family.disabled) selects.family.value = 'all';
     if (selects.physics.disabled) selects.physics.value = 'all';
     if (kind !== 'all' && selects.role.value !== 'all' && !projects.some(project => project.kind === kind && project.role === selects.role.value)) selects.role.value = 'all';
-    if ((kind === 'simulator' || kind === 'rendering' || kind === 'component') && selects.workflow.value !== 'execution') selects.workflow.value = 'all';
-    if (kind === 'model' && selects.workflow.value === 'feedback') selects.workflow.value = 'all';
-    if (kind === 'integration' && selects.workflow.value === 'fine_tuning') selects.workflow.value = 'all';
+    if (kind !== 'all' && selects.workflow.value !== 'all' && !projects.some(project => project.kind === kind && project.workflows.includes(selects.workflow.value))) selects.workflow.value = 'all';
   }
   function setFilter(input) {
     kind = buttons.some(button => button.dataset.catalogKind === input.kind) ? input.kind : 'all';

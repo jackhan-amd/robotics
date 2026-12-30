@@ -39,11 +39,9 @@
   },
   "interact": {
     "label": "Interact",
-    "description": "Physics simulator examples. Rendering-only projects are outside this selection.",
+    "description": "Physics engines and actuator components, including BAM. Rendering-only projects are outside this selection.",
     "filters": {
-      "kind": "simulator",
-      "workflow": "execution",
-      "role": "physics_engine"
+      "workflow": "interaction"
     }
   },
   "evaluate": {

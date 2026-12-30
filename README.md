@@ -81,3 +81,7 @@ agent integrations outside the current GPU validation catalog.
 The BAM actuator note connects independent GPU checks, Microduck integration
 and merged upstream test coverage. The catalog reads BAM from the reviewed
 component record separately from the physics-engine registry.
+
+Interact selects the Physics & actuation workflow across engine and component
+types. This groups physics engines with BAM while preserving their separate
+roles in the catalog. Rendering stays outside this selection.
